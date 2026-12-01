@@ -3,6 +3,36 @@
 Use the installed `future-mcp` Skill for the common MCP workflow. Reuse a user-approved
 local draw.io server when it is ready and offers `list_pages`, `get_page`, and `set_page`.
 
+## Check for updates before using a server
+
+On each drawing or revision task, compare the local `@drawio/mcp` version with npm's
+official `latest` tag before reusing or installing a server. For the shared or workspace
+runtime, use its `node_modules/@drawio/mcp/package.json`. For a configured local server,
+use the manifest of the package its configuration actually runs. The `future mcp status`
+handshake does not establish the installed version. When the actual package cannot be
+located, report that its version could not be verified.
+
+```sh
+node "<skill-dir>/scripts/drawio-mcp.mjs" check-update "<absolute-installed-package-json>"
+```
+
+Use the chosen Node executable. Omit the manifest argument for first setup or when
+only the bundled and upstream versions are known. The command reads npm registry
+metadata with a short timeout. It reports `installedVersion`, `bundledVersion`,
+`latestVersion`, and the results of both comparisons without running npm or writing
+to the runtime or FutureOS configuration.
+
+- If a newer compatible version is already pinned in this skill's lockfile, use it
+  through the normal install and verification flow for a Skill-managed runtime.
+- If `upstreamAheadOfBundle` is true, report the available upstream version and that
+  this skill has no compatibility-verified lock for it yet. Use the bundled pin
+  for managed setup and keep any ready user-configured server available. User-managed
+  servers are upgraded through their own installation method.
+- If the registry check fails, use the [official npm package page](https://www.npmjs.com/package/@drawio/mcp)
+  to verify `latest` when possible. Otherwise report that the update check was
+  unavailable and continue with the working server or locked setup. Use the
+  existing pinned lockfile when a first install is still possible.
+
 ## Reuse an installed runtime
 
 Resolve the actual paths to the existing `future` CLI and a maintained compatible
