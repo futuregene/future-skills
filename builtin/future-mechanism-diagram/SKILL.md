@@ -1,5 +1,5 @@
 ---
-version: 0.2.1
+version: 0.2.2
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
@@ -58,7 +58,25 @@ evidence or native draw.io XML when useful.
 
 Verify that evidence rows describe what the final connectors actually link.
 Deliver the editable `.drawio` and evidence table. Summarize any questions the
-researcher still needs to resolve. Check for the draw.io Desktop application or
-executable by locating it on disk. If missing, include the
+researcher still needs to resolve.
+
+Check for draw.io Desktop using file or installation metadata. Detect it on the
+local machine being inspected, without launching the app.
+
+- **macOS:** Look for `drawio` on PATH and `draw.io.app` in `/Applications` or
+  the user's Applications folder. For custom locations, query Spotlight for
+  bundle ID `com.jgraph.drawio.desktop` and confirm the bundle executable exists.
+- **Windows:** Look for `draw.io.exe` on PATH, in the `draw.io` directories
+  under Program Files, and under `%LOCALAPPDATA%\Programs\draw.io`. Check
+  installed app or Start menu records for Store and custom installs.
+- **Linux:** Look for `drawio` on PATH and in application launchers. When
+  available, check installed Flatpak ID `com.jgraph.drawio.desktop` and Snap
+  package `drawio`. An AppImage may be registered by a desktop launcher.
+
+If Desktop is missing or cannot be confirmed on the user's machine, include the
+[official draw.io web editor in Device mode](https://app.diagrams.net/?local=1).
+Tell the researcher to open their downloaded `.drawio` using **File → Open From
+→ Device**. Also provide the
 [official Desktop download](https://github.com/jgraph/drawio-desktop/releases/latest)
-for manual editing.
+for offline editing. A remote agent's app inventory applies to that host. Treat
+custom or portable installs outside the checked locations as unconfirmed.
