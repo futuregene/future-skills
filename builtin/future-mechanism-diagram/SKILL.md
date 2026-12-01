@@ -1,5 +1,5 @@
 ---
-version: 0.2.2
+version: 0.2.3
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
@@ -9,6 +9,11 @@ category: docs
 ---
 
 # Scientific Mechanism Diagrams
+
+Deliver the editable `.drawio` and its evidence table. Skip preview generation
+for both delivery and internal layout checks. This includes rendering, PNG or
+SVG export, screenshots, preview links, and launching draw.io Desktop or a
+browser to inspect the diagram. Validate the layout from the saved diagram XML.
 
 ## Prepare the drawing tools
 
@@ -57,11 +62,13 @@ evidence or native draw.io XML when useful.
 ## Verify and deliver
 
 Verify that evidence rows describe what the final connectors actually link.
-Deliver the editable `.drawio` and evidence table. Summarize any questions the
-researcher still needs to resolve.
+Inspect the saved XML for valid endpoints, page bounds, and overlaps detectable
+from cell geometry and edge waypoints. Summarize any questions the researcher
+still needs to resolve.
 
 Check for draw.io Desktop using file or installation metadata. Detect it on the
-local machine being inspected, without launching the app.
+local machine being inspected, without launching the app. Use the result only
+to decide which manual editing guidance to include with the files.
 
 - **macOS:** Look for `drawio` on PATH and `draw.io.app` in `/Applications` or
   the user's Applications folder. For custom locations, query Spotlight for
