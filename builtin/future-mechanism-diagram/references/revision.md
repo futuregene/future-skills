@@ -1,7 +1,8 @@
 # Work with the author's saved draw.io file
 
-Use the launcher established in [setup](setup.md). Inspect the tools' actual argument
-schemas before use. For example, substitute the resolved locations and run:
+Follow `future-mcp` for tool schemas, calls, and JSONL sessions. When using the
+private runtime from [setup](setup.md), route those commands through the launcher.
+For example, substitute the resolved locations and run:
 
 ```sh
 node "<skill-dir>/scripts/drawio-mcp.mjs" "<runtime-dir>" "<future-executable>" describe get_page

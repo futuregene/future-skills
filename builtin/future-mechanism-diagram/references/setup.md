@@ -1,5 +1,9 @@
 # Start draw.io MCP on this machine
 
+Use the installed `future-mcp` Skill for the common MCP workflow. Reuse a user-approved
+local draw.io server when it is ready and offers `list_pages`, `get_page`, and `set_page`.
+Otherwise prepare this Skill's private runtime.
+
 1. Resolve the existing FutureOS CLI, Node.js, and npm to their actual executable
    paths. Check the OS, CPU architecture, and Node and npm versions. Reuse a working,
    maintained Node release compatible with the lockfile (Node 22 or newer) and its npm.
