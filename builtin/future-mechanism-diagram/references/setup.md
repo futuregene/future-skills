@@ -1,7 +1,8 @@
 # Start draw.io MCP on this machine
 
-Use the installed `future-mcp` Skill for the common MCP workflow. Reuse a user-approved
-local draw.io server when it is ready and offers `list_pages`, `get_page`, and `set_page`.
+Use the installed `future-mcp` Skill for the common MCP workflow. Reuse a
+user-approved local draw.io server when it matches the chosen scope, is ready,
+and offers `list_pages`, `get_page`, and `set_page`.
 
 ## Check for updates before using a server
 
@@ -35,24 +36,29 @@ to the runtime or FutureOS configuration.
 
 ## Reuse an installed runtime
 
-Resolve the actual paths to the existing `future` CLI and a maintained compatible
-Node.js (Node 22 or newer). Prefer the pinned runtime at
-`<FutureOS home>/tools/drawio-mcp/1.13.1`, then check
-`<workspace>/.future/tools/drawio-mcp/1.13.1`. Resolve the real FutureOS home from
-the session, using its absolute `FUTURE_HOME` override or the default `~/.future`.
-Use the launcher below to verify the package and handshake. A ready shared runtime
-can be reused from any workspace without writing to it or running npm.
+Resolve the existing `future` CLI, a maintained Node.js (Node 22 or newer), and
+the active FutureOS home from the session's absolute `FUTURE_HOME` override or
+the default `~/.future`. Check `<FutureOS home>/tools/drawio-mcp/1.13.1` for
+the shared runtime. A ready shared runtime can be reused from any workspace
+without writing to it or running npm.
+
+Check `<workspace>/.future/tools/drawio-mcp/1.13.1` when the user chooses
+workspace scope or has allowed it as a fallback. An existing workspace copy does
+not satisfy a shared install.
+Use the launcher below to verify the package and handshake for the chosen scope.
 
 ## Install missing dependencies
 
 Resolve the actual session workspace before creating directories. A Chat workspace
 may be inside the FutureOS home. Its writable scope is the session's own directory.
 
-1. Use the workspace scope for the standard first-use flow. If the user asks for a
-   shared installation, use the FutureOS home scope and follow the normal approval
-   flow for that exact installation. The tools directory is `<workspace>/.future/tools`
-   or `<FutureOS home>/tools` respectively. Install draw.io MCP under
-   `drawio-mcp/1.13.1` within that directory.
+1. Default to the user-level shared tools directory `<FutureOS home>/tools`.
+   Follow the normal approval flow when the install needs access outside the
+   workspace. Use `<workspace>/.future/tools` when the user chooses workspace
+   scope or allows it as a fallback if shared setup is unavailable. Explain an
+   unavailable shared install before falling back.
+   Install draw.io MCP under `drawio-mcp/1.13.1` within the chosen tools
+   directory, and report the actual scope and path after verification.
 2. For an install, verify both Node and the matching npm. If either is missing or
    incompatible, follow `future-software-install`. Tell the user which dependency
    and source you will use, then perform the authorized setup. Use a maintained LTS
