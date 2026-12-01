@@ -3,26 +3,54 @@
 Follow `future-mcp` for registration and calls. Start with
 `future mcp list --json`. Reuse a ready local draw.io server that provides
 `list_pages`, `get_page`, and `set_page`. Use its configured name in the
-commands below. The hosted draw.io endpoint cannot read and update files in
-the user's local workspace.
+commands below. Choose a local server for files in the user's workspace.
 
-## Register the npx command on first use
+## Choose the registry and check the runtime
 
-Resolve the existing `future` CLI, Node.js, and matching npm and npx. If these
-are missing or incompatible, load `future-software-install` to carry out the
-authorized Node setup using a maintained release. Resolve the stable npx
-executable from that installation. On Windows, if the npx wrapper cannot be
-spawned, register the matching Node executable and pass npm's `npx-cli.js` path
-as the first argument. The child PATH must include the matching Node directory,
-including when FutureOS runs without an interactive shell.
+Use the registry path shown by `future mcp list --json`. In a FutureOS sandbox
+with a product-provisioned MCP registry, normal `future mcp add` writes to
+`<FUTURE_HOME>/sandbox-mcp/mcp.json`. It requires no additional file permissions.
+Existing user-configured servers remain callable there. In older releases,
+use the registry selected by their CLI and follow its ordinary approval flow.
+
+When a server needs setup or repair, look for a compatible Node.js, npm, and npx
+from the same installation. Check PATH, a resolved Node installation path, and
+versioned Node archives already extracted in `<FUTURE_HOME>/sandbox-mcp/runtime/node`
+when that registry is active. A bundled runtime may be ready even when the
+interactive shell has no Node on PATH. Verify the candidate with its absolute
+Node executable and npm's `npm-cli.js` and `npx-cli.js` entry points. Confirm
+their versions and that the package can run on the selected Node version.
+
+## Prepare portable Node when needed
+
+Load `future-software-install` and carry out authorized setup for an absent or
+incompatible runtime. Select a maintained LTS release from the
+[official Node.js downloads](https://nodejs.org/en/download), and use a portable
+archive matching the OS and CPU architecture. Use the Windows ZIP or the
+published macOS and Linux archives. Download the release's `SHASUMS256.txt` from
+the same official release directory and verify the exact archive's SHA-256
+before extracting.
+
+For an active sandbox MCP registry, stage the extraction in a private temporary
+directory under its `runtime/node` directory. Verify the staged Node/npm/npx
+versions, then move the verified installation to a versioned platform-specific
+directory under the same parent. If another setup already installed that
+version, verify the existing directory and use it when valid. With an older
+release, use an authorized writable scope for portable Node. Report the
+resolved version and path.
+
+## Register or repair the official MCP
 
 Create an owner-private temporary directory using the platform's standard
 temporary-directory API. Use it as the server's working directory and the npm
 cache. This gives npm a writable location and keeps package resolution out of
-the current project. For example, with shell-appropriate quoting:
+the current project. Use the verified absolute Node executable and npx entry
+point so the command works across Windows, macOS, and Linux. Keep the matching
+Node directory on the child PATH. For example, with shell-appropriate quoting:
 
 ```sh
-future mcp add drawio-mechanism --command "<absolute-npx-executable>" \
+future mcp add drawio-mechanism --command "<absolute-node-executable>" \
+  --arg "<absolute-npx-cli.js>" \
   --arg --yes --arg --ignore-scripts --arg --prefer-offline --arg "@drawio/mcp@1.13.1" \
   --cwd "<absolute-private-temp-dir>" \
   --env "PATH=<matching-Node-bin-on-the-effective-PATH>" \
@@ -32,23 +60,26 @@ future mcp add drawio-mechanism --command "<absolute-npx-executable>" \
   --env "DRAWIO_BROWSER=off" --env "DRAWIO_ICON_SERVICE_URL=off"
 ```
 
-Register through the normal approval flow for the user-level MCP configuration.
 This pins the top-level package version. npm resolves its dependencies and
 caches them at first launch, which needs network access. Reuse the registration
-and cache on later runs. If the temporary directory was removed, inspect the
-registered path and restore the private directory or repair the registration
-through `future-mcp`. If execution or registration fails, give the actual
-reason and continue with native XML or evidence when practical.
+and cache on later runs. If another session has registered the name, list the
+servers again and verify the existing entry. For a failed handshake, inspect the
+failure and correct the specific issue. Restore a missing private cache directory
+or use a fresh one, and repair an obsolete Node or npx path after verifying the
+replacement.
+Replace a broken registration only if it is a Skill-managed entry in the active
+registry. If the name belongs to an existing user server, keep it and use an
+unused name for the official local MCP.
 
 ## Verify the server and check the version
 
 ```sh
 future mcp status drawio-mechanism
 future mcp tools drawio-mechanism --query page
-npm view "@drawio/mcp@latest" version --json --registry https://registry.npmjs.org --cache "<absolute-private-temp-dir>" --fetch-retries=0 --fetch-timeout=5000 --no-update-notifier
+"<absolute-node-executable>" "<absolute-npm-cli.js>" view "@drawio/mcp@latest" version --json --registry https://registry.npmjs.org --cache "<absolute-private-temp-dir>" --fetch-retries=0 --fetch-timeout=5000 --no-update-notifier
 ```
 
-Verify that the local page tools are available before starting a revision.
+Verify that the handshake succeeds and all three local page tools are available.
 Pass absolute paths to user-selected workspace files. Keep a single
 `future mcp serve` session for reading and writing multiple pages.
 
@@ -60,5 +91,21 @@ unavailable, report which version could not be confirmed. Report a newer
 upstream release when found and use the verified pin for new registrations
 until the newer release has been tested with the page tools. Use the user's
 existing registration when it works, and change it only with their authorization.
+
+A successful handshake and availability of `list_pages`, `get_page`, and
+`set_page` are required before drawing. If authorized setup or verification
+fails, explain why draw.io drawing could not be completed and give the next
+action specific to the error. Stop before creating, editing, or delivering
+an image, an independent XML draft, or a drawing made with another tool.
+
+- If the Node archive cannot be downloaded or verified, give the official
+  download for this OS and architecture and explain how to resume with the
+  installed Node and matching npm.
+- If npm cannot fetch the package, name the registry or network error and
+  explain how to restore access before retrying the same pinned package.
+- If the registration or handshake fails, report the registry path or server
+  error and identify the specific configuration to repair. If the installed
+  FutureOS release lacks the writable sandbox registry, explain that updating
+  FutureOS is needed for automatic registration in the sandbox.
 
 [Official draw.io MCP installation and tools](https://github.com/jgraph/drawio-mcp/tree/main/mcp-tool-server)
