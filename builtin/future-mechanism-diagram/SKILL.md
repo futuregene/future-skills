@@ -1,10 +1,10 @@
 ---
-version: 0.2.0
+version: 0.2.1
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
   in draw.io. Use for .drawio drafts from papers or notes, or to continue revising a
-  researcher's hand-edited mechanism figure. Deliver a rendered preview and traceable evidence.
+  researcher's hand-edited mechanism figure. Deliver the editable file and traceable evidence.
 category: docs
 ---
 
@@ -56,9 +56,9 @@ evidence or native draw.io XML when useful.
 
 ## Verify and deliver
 
-Verify that evidence rows describe what the final connectors actually link. Check
-for draw.io Desktop and follow [the preview reference](references/preview.md) to
-export the final draft or revision as SVG or PNG. Inspect the rendered labels and
-arrows for overlap. If Desktop is missing, give the official download link and
-manual export guidance. Deliver the editable file, preview when available, and
-evidence table. Summarize any questions the researcher still needs to resolve.
+Verify that evidence rows describe what the final connectors actually link.
+Deliver the editable `.drawio` and evidence table. Summarize any questions the
+researcher still needs to resolve. Check for the draw.io Desktop application or
+executable by locating it on disk. If missing, include the
+[official Desktop download](https://github.com/jgraph/drawio-desktop/releases/latest)
+for manual editing.
