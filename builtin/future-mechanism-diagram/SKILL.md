@@ -1,5 +1,5 @@
 ---
-version: 0.1.1
+version: 0.1.2
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
