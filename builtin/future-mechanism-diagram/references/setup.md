@@ -7,19 +7,22 @@ commands below. Choose a local server for files in the user's workspace.
 
 ## Choose the registry and check the runtime
 
-Use the registry path shown by `future mcp list --json`. In a FutureOS sandbox
-with a product-provisioned MCP registry, normal `future mcp add` writes to
-`<FUTURE_HOME>/sandbox-mcp/mcp.json`. It requires no additional file permissions.
-Existing user-configured servers remain callable there. In older releases,
+Use the registry path shown by `future mcp list --json`. FutureOS stores the
+ordinary CLI registry at `<FUTURE_HOME>/mcp/mcp.json`. In an OS-sandboxed
+FutureOS shell, `future mcp add` writes to the product-provisioned
+`<FUTURE_HOME>/mcp/sandbox/mcp.json` with the default sandbox permissions.
+Existing user-configured servers remain callable there. FutureOS handles
+registry migration. Use its CLI for registration and repair. In older releases,
 use the registry selected by their CLI and follow its ordinary approval flow.
 
 When a server needs setup or repair, look for a compatible Node.js, npm, and npx
 from the same installation. Check PATH, a resolved Node installation path, and
-versioned Node archives already extracted in `<FUTURE_HOME>/sandbox-mcp/runtime/node`
-when that registry is active. A bundled runtime may be ready even when the
-interactive shell has no Node on PATH. Verify the candidate with its absolute
-Node executable and npm's `npm-cli.js` and `npx-cli.js` entry points. Confirm
-their versions and that the package can run on the selected Node version.
+versioned Node runtimes already extracted under `runtime/node` beside the
+active sandbox registry (`<FUTURE_HOME>/mcp/sandbox/runtime/node` in current
+FutureOS). A bundled runtime may be ready even when the interactive shell has
+no Node on PATH. Verify the candidate with its absolute Node executable and
+npm's `npm-cli.js` and `npx-cli.js` entry points. Confirm their versions and
+that the package can run on the selected Node version.
 
 ## Prepare portable Node when needed
 
@@ -32,7 +35,7 @@ the same official release directory and verify the exact archive's SHA-256
 before extracting.
 
 For an active sandbox MCP registry, stage the extraction in a private temporary
-directory under its `runtime/node` directory. Verify the staged Node/npm/npx
+directory under `runtime/node` beside the registry file. Verify the staged Node/npm/npx
 versions, then move the verified installation to a versioned platform-specific
 directory under the same parent. If another setup already installed that
 version, verify the existing directory and use it when valid. With an older
