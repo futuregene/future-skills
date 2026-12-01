@@ -120,7 +120,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "MCP 服务器",
-    "description_zh": "通过 future mcp CLI 使用 MCP 服务器：查看、添加或移除 ~/.future/mcp.json 中的服务器，先检查其是否可用，再检索某个服务器的工具、读取参数 schema 并按 schema 调用；启动昂贵的服务器可用 serve 长驻一个会话，列出与结果都有分页与字节上限",
+    "description_zh": "使用 future mcp 管理普通终端和沙箱共用的 MCP 注册表，通过 status 验证服务器，查找工具、读取参数 schema 并调用。通过 serve 复用启动较慢的服务器会话",
     "scope": "general"
   },
   "future-skill-creator": {

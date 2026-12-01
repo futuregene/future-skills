@@ -1,11 +1,11 @@
 ---
-version: 1.2.1
+version: 1.2.2
 name: future-mcp
 description: >
   Use MCP (Model Context Protocol) servers from the Future `future mcp` CLI group:
   check whether a configured server is actually usable, list its tools, read one
   tool's argument schema, call it, hold one session across many calls, and add or
-  remove servers in the active FutureOS MCP registry. A server is either a local process over
+  remove servers in the shared FutureOS MCP registry. A server is either a local process over
   stdio or a Streamable HTTP endpoint. Use when a task needs a capability that
   arrives as an MCP server (a local tool server, a hosted or self-run HTTP
   service, a search or documentation service, an analysis engine such as REA),
@@ -158,11 +158,20 @@ future mcp remove <name>
   than from the environment the agent runs in. An engine path belongs here (for
   example `--env GHIDRA_INSTALL_DIR=/path/to/ghidra`, `--env JAVA_HOME=/path/to/jdk`),
   so it works from any session without a shell profile.
-- Use `future mcp list --json` to identify the writable registry from
-  `configPath`. Normal shells use `<FUTURE_HOME>/mcp/mcp.json`; OS-sandboxed
-  FutureOS shells write to `<FUTURE_HOME>/mcp/sandbox/mcp.json` and can also use
-  the user's registered servers. FutureOS handles migrations from the legacy
-  path. Add or remove servers when the user asks and report which registry changed.
+- `future mcp list --json` shows the shared `configPath` at
+  `<FUTURE_HOME>/mcp/mcp.json` and the registered names in both ordinary
+  terminals and OS-sandboxed FutureOS shells. FutureOS migrates legacy registry
+  files automatically. Use the CLI for registry changes.
+- In an OS-sandboxed FutureOS shell, `add` and `remove` use built-in
+  registration without a prompt or saved user rule. `add` requires an unused
+  name. The sandbox can remove entries registered in a sandbox. An ordinary
+  terminal can remove any entry.
+- An entry marked `sandboxManaged: true` can run only inside an active FutureOS
+  OS sandbox for the same FutureOS home. In an ordinary terminal, resume in
+  that sandbox when a requested server has this marker. Ordinary terminals
+  can still run owner-managed servers.
+- Add or remove servers when authorized to set up or remove the capability.
+  Report the changed entry and the registry path.
 
 The FutureOS agent itself has no MCP client: its tools are `read`, `write`,
 `edit` and `shell`. This CLI group is how a session reaches an MCP server, so

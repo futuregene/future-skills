@@ -1,5 +1,5 @@
 ---
-version: 0.3.1
+version: 0.3.2
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
@@ -19,10 +19,10 @@ browser to inspect the diagram. Validate the layout from the saved diagram XML.
 
 Follow [the setup reference](references/setup.md) to verify the local draw.io
 MCP. Reuse a working server. If MCP is missing or broken, set it up or repair
-it through the registry selected by FutureOS. If a compatible Node.js and npm
-pair is missing, prepare a portable Node LTS runtime first. Verify the MCP
-handshake and the three local page tools before creating or editing a figure.
-If authorized setup or verification fails, end the drawing task and report the
+it automatically through the shared FutureOS registry. If a compatible Node.js
+and npm pair is missing, prepare a portable Node LTS runtime first. Verify the
+MCP handshake and the three local page tools before creating or editing a
+figure. If setup or verification fails, end the drawing task and report the
 specific blockage and how to resolve it. Report the versions used after a
 successful setup.
 

@@ -5,24 +5,32 @@ Follow `future-mcp` for registration and calls. Start with
 `list_pages`, `get_page`, and `set_page`. Use its configured name in the
 commands below. Choose a local server for files in the user's workspace.
 
-## Choose the registry and check the runtime
+## Find the shared registry and check the runtime
 
-Use the registry path shown by `future mcp list --json`. FutureOS stores the
-ordinary CLI registry at `<FUTURE_HOME>/mcp/mcp.json`. In an OS-sandboxed
-FutureOS shell, `future mcp add` writes to the product-provisioned
-`<FUTURE_HOME>/mcp/sandbox/mcp.json` with the default sandbox permissions.
-Existing user-configured servers remain callable there. FutureOS handles
-registry migration. Use its CLI for registration and repair. In older releases,
-use the registry selected by their CLI and follow its ordinary approval flow.
+Use the `configPath` shown by `future mcp list --json`. The current FutureOS
+shares `<FUTURE_HOME>/mcp/mcp.json` across ordinary terminals and sandboxed
+sessions and migrates legacy registries automatically. Use `future mcp add`
+and `future mcp remove` for registration and repair. In an OS-sandboxed
+FutureOS session, these commands use built-in registration without a saved
+user rule or approval prompt. A server marked `sandboxManaged: true` can
+only run in an active FutureOS OS sandbox for this home. In older FutureOS
+releases, follow their CLI and ordinary approval flow.
+
+In an OS-sandboxed FutureOS session, use the path supplied by FutureOS in
+`FUTURE_SANDBOX_MCP_DIR` for runtime files and caches. Its usual location is
+`<FUTURE_HOME>/mcp/sandbox/`. In an ordinary terminal, use the protected
+`<FUTURE_HOME>/mcp/` directory that contains the registry. Use this directory
+or a trusted system installation for all runtime and cache paths in a
+registration made outside a sandbox. Keep sandbox-writable directories out
+of the server's effective PATH when it will run in an ordinary terminal.
 
 When a server needs setup or repair, look for a compatible Node.js, npm, and npx
 from the same installation. Check PATH, a resolved Node installation path, and
-versioned Node runtimes already extracted under `runtime/node` beside the
-active sandbox registry (`<FUTURE_HOME>/mcp/sandbox/runtime/node` in current
-FutureOS). A bundled runtime may be ready even when the interactive shell has
-no Node on PATH. Verify the candidate with its absolute Node executable and
-npm's `npm-cli.js` and `npx-cli.js` entry points. Confirm their versions and
-that the package can run on the selected Node version.
+versioned Node runtimes already extracted under `runtime/node/` in the
+applicable directory above. A portable runtime may be ready even when the
+interactive shell has no Node on PATH. Verify the candidate with its absolute
+Node executable and npm's `npm-cli.js` and `npx-cli.js` entry points. Confirm
+their versions and that the package can run on the selected Node version.
 
 ## Prepare portable Node when needed
 
@@ -34,30 +42,29 @@ published macOS and Linux archives. Download the release's `SHASUMS256.txt` from
 the same official release directory and verify the exact archive's SHA-256
 before extracting.
 
-For an active sandbox MCP registry, stage the extraction in a private temporary
-directory under `runtime/node` beside the registry file. Verify the staged Node/npm/npx
-versions, then move the verified installation to a versioned platform-specific
-directory under the same parent. If another setup already installed that
-version, verify the existing directory and use it when valid. With an older
-release, use an authorized writable scope for portable Node. Report the
-resolved version and path.
+Stage extraction in a private temporary directory under `runtime/node/` in
+the applicable directory. Verify the staged Node/npm/npx versions, then move
+the installation to a versioned platform-specific directory under the same
+parent. If another setup already installed that version, verify and reuse the
+existing directory. With an older release, use an authorized writable scope
+for portable Node. Report the resolved version and path.
 
 ## Register or repair the official MCP
 
-Create an owner-private temporary directory using the platform's standard
-temporary-directory API. Use it as the server's working directory and the npm
-cache. This gives npm a writable location and keeps package resolution out of
-the current project. Use the verified absolute Node executable and npx entry
-point so the command works across Windows, macOS, and Linux. Keep the matching
-Node directory on the child PATH. For example, with shell-appropriate quoting:
+Create an owner-private directory under `cache/` in the applicable directory
+above. Use it as the server's working directory and npm cache. This gives npm
+a writable location and keeps package resolution out of the current project.
+Use the verified absolute Node executable and npx entry point so the command
+works across Windows, macOS, and Linux. Keep the matching Node directory on
+the child PATH. Use quoting appropriate to the current shell.
 
 ```sh
 future mcp add drawio-mechanism --command "<absolute-node-executable>" \
   --arg "<absolute-npx-cli.js>" \
   --arg --yes --arg --ignore-scripts --arg --prefer-offline --arg "@drawio/mcp@1.13.1" \
-  --cwd "<absolute-private-temp-dir>" \
+  --cwd "<absolute-private-cache-dir>" \
   --env "PATH=<matching-Node-bin-on-the-effective-PATH>" \
-  --env "npm_config_cache=<absolute-private-temp-dir>" \
+  --env "npm_config_cache=<absolute-private-cache-dir>" \
   --env "npm_config_registry=https://registry.npmjs.org" \
   --env "npm_config_audit=false" --env "npm_config_update_notifier=false" \
   --env "DRAWIO_BROWSER=off" --env "DRAWIO_ICON_SERVICE_URL=off"
@@ -70,16 +77,18 @@ servers again and verify the existing entry. For a failed handshake, inspect the
 failure and correct the specific issue. Restore a missing private cache directory
 or use a fresh one, and repair an obsolete Node or npx path after verifying the
 replacement.
-Replace a broken registration only if it is a Skill-managed entry in the active
-registry. If the name belongs to an existing user server, keep it and use an
-unused name for the official local MCP.
+Repair a broken registration in place only if it belongs to this Skill and
+the current session can both manage and launch it. Remove that entry before
+adding the corrected configuration. Use an unused name if the existing
+entry belongs to the user or can only run inside a sandbox and this session
+is outside it.
 
 ## Verify the server and check the version
 
 ```sh
 future mcp status drawio-mechanism
 future mcp tools drawio-mechanism --query page
-"<absolute-node-executable>" "<absolute-npm-cli.js>" view "@drawio/mcp@latest" version --json --registry https://registry.npmjs.org --cache "<absolute-private-temp-dir>" --fetch-retries=0 --fetch-timeout=5000 --no-update-notifier
+"<absolute-node-executable>" "<absolute-npm-cli.js>" view "@drawio/mcp@latest" version --json --registry https://registry.npmjs.org --cache "<absolute-private-cache-dir>" --fetch-retries=0 --fetch-timeout=5000 --no-update-notifier
 ```
 
 Verify that the handshake succeeds and all three local page tools are available.
@@ -108,7 +117,7 @@ an image, an independent XML draft, or a drawing made with another tool.
   explain how to restore access before retrying the same pinned package.
 - If the registration or handshake fails, report the registry path or server
   error and identify the specific configuration to repair. If the installed
-  FutureOS release lacks the writable sandbox registry, explain that updating
-  FutureOS is needed for automatic registration in the sandbox.
+  FutureOS release lacks built-in sandbox registration, explain how to update
+  FutureOS and retry.
 
 [Official draw.io MCP installation and tools](https://github.com/jgraph/drawio-mcp/tree/main/mcp-tool-server)
