@@ -1,17 +1,16 @@
 # Work with the author's saved draw.io file
 
-Follow `future-mcp` for tool schemas, calls, and JSONL sessions. When using the
-private runtime from [setup](setup.md), route those commands through the launcher.
-For example, substitute the resolved locations and run:
+Follow `future-mcp` for tool schemas, calls, and JSONL sessions. Use the local
+server selected in [setup](setup.md). For example:
 
 ```sh
-node "<skill-dir>/scripts/drawio-mcp.mjs" "<runtime-dir>" "<future-executable>" describe get_page
+future mcp describe drawio-mechanism get_page
 ```
 
-For tool calls, feed the launcher in `serve` mode from a UTF-8 JSONL file using the
-shell's stdin mechanism or a subprocess pipe. This keeps page XML out of the command
-line and allows complete responses to be captured to files. Each line contains one
-tool request and the server exits when stdin closes.
+For tool calls, feed `future mcp serve drawio-mechanism` from a UTF-8 JSONL file
+or subprocess pipe. Use the actual registered name if different. This keeps page
+XML out of the command line and allows complete responses to be captured to
+files. Each line contains one request. The server exits when stdin closes.
 
 ```jsonl
 {"tool":"list_pages","args":{"path":"<absolute-review-copy.drawio>"}}

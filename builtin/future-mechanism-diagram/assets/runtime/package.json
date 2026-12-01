@@ -1,7 +1,0 @@
-{
-  "name": "future-mechanism-drawio-runtime",
-  "private": true,
-  "dependencies": {
-    "@drawio/mcp": "1.13.1"
-  }
-}

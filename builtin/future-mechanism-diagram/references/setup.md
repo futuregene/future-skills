@@ -1,103 +1,64 @@
-# Start draw.io MCP on this machine
+# Set up the official local draw.io MCP
 
-Use the installed `future-mcp` Skill for the common MCP workflow. Reuse a
-user-approved local draw.io server when it matches the chosen scope, is ready,
-and offers `list_pages`, `get_page`, and `set_page`.
+Follow `future-mcp` for registration and calls. Start with
+`future mcp list --json`. Reuse a ready local draw.io server that provides
+`list_pages`, `get_page`, and `set_page`. Use its configured name in the
+commands below. The hosted draw.io endpoint cannot read and update files in
+the user's local workspace.
 
-## Check for updates before using a server
+## Register the npx command on first use
 
-On each drawing or revision task, compare the local `@drawio/mcp` version with npm's
-official `latest` tag before reusing or installing a server. For the shared or workspace
-runtime, use its `node_modules/@drawio/mcp/package.json`. For a configured local server,
-use the manifest of the package its configuration actually runs. The `future mcp status`
-handshake does not establish the installed version. When the actual package cannot be
-located, report that its version could not be verified.
+Resolve the existing `future` CLI, Node.js, and matching npm and npx. If these
+are missing or incompatible, load `future-software-install` to carry out the
+authorized Node setup using a maintained release. Resolve the stable npx
+executable from that installation. On Windows, if the npx wrapper cannot be
+spawned, register the matching Node executable and pass npm's `npx-cli.js` path
+as the first argument. The child PATH must include the matching Node directory,
+including when FutureOS runs without an interactive shell.
 
-```sh
-node "<skill-dir>/scripts/drawio-mcp.mjs" check-update "<absolute-installed-package-json>"
-```
-
-Use the chosen Node executable. Omit the manifest argument for first setup or when
-only the bundled and upstream versions are known. The command reads npm registry
-metadata with a short timeout. It reports `installedVersion`, `bundledVersion`,
-`latestVersion`, and the results of both comparisons without running npm or writing
-to the runtime or FutureOS configuration.
-
-- If a newer compatible version is already pinned in this skill's lockfile, use it
-  through the normal install and verification flow for a Skill-managed runtime.
-- If `upstreamAheadOfBundle` is true, report the available upstream version and that
-  this skill has no compatibility-verified lock for it yet. Use the bundled pin
-  for managed setup and keep any ready user-configured server available. User-managed
-  servers are upgraded through their own installation method.
-- If the registry check fails, use the [official npm package page](https://www.npmjs.com/package/@drawio/mcp)
-  to verify `latest` when possible. Otherwise report that the update check was
-  unavailable and continue with the working server or locked setup. Use the
-  existing pinned lockfile when a first install is still possible.
-
-## Reuse an installed runtime
-
-Resolve the existing `future` CLI, a maintained Node.js (Node 22 or newer), and
-the active FutureOS home from the session's absolute `FUTURE_HOME` override or
-the default `~/.future`. Check `<FutureOS home>/tools/drawio-mcp/1.13.1` for
-the shared runtime. A ready shared runtime can be reused from any workspace
-without writing to it or running npm.
-
-Check `<workspace>/.future/tools/drawio-mcp/1.13.1` when the user chooses
-workspace scope or has allowed it as a fallback. An existing workspace copy does
-not satisfy a shared install.
-Use the launcher below to verify the package and handshake for the chosen scope.
-
-## Install missing dependencies
-
-Resolve the actual session workspace before creating directories. A Chat workspace
-may be inside the FutureOS home. Its writable scope is the session's own directory.
-
-1. Default to the user-level shared tools directory `<FutureOS home>/tools`.
-   Follow the normal approval flow when the install needs access outside the
-   workspace. Use `<workspace>/.future/tools` when the user chooses workspace
-   scope or allows it as a fallback if shared setup is unavailable. Explain an
-   unavailable shared install before falling back.
-   Install draw.io MCP under `drawio-mcp/1.13.1` within the chosen tools
-   directory, and report the actual scope and path after verification.
-2. For an install, verify both Node and the matching npm. If either is missing or
-   incompatible, follow `future-software-install`. Tell the user which dependency
-   and source you will use, then perform the authorized setup. Use a maintained LTS
-   archive from [Node.js](https://nodejs.org/en/download) matching the OS and CPU,
-   verify release checksums, and extract under the selected tools directory in a
-   versioned `node` subdirectory. Resolve the matching Node/npm pair and pass that
-   Node directory on the install command's PATH when required.
-3. Copy the supplied `assets/runtime/package.json` and
-   `assets/runtime/package-lock.json` into the selected runtime directory. Run
-   the selected absolute npm executable or its npm CLI entry point with the
-   selected Node. Set the cache explicitly, using `<workspace>/.future/cache/npm`
-   or an approved temporary cache for shared setup. This avoids npm writes to
-   the default home cache.
-
-   ```sh
-   npm ci --prefix "<absolute-runtime-dir>" --cache "<absolute-npm-cache>" --omit=dev --ignore-scripts --no-audit --no-fund --registry https://registry.npmjs.org
-   ```
-
-   The lockfile pins `@drawio/mcp@1.13.1` and the full dependency set. The page
-   operations work with installation scripts skipped. Keep dependency and cache
-   files out of figure deliverables and commits.
-
-## Verify and use
-
-Run the bundled launcher using the selected Node, the verified runtime directory,
-and the absolute path to the existing `future` executable.
+Create an owner-private temporary directory using the platform's standard
+temporary-directory API. Use it as the server's working directory and the npm
+cache. This gives npm a writable location and keeps package resolution out of
+the current project. For example, with shell-appropriate quoting:
 
 ```sh
-node "<skill-dir>/scripts/drawio-mcp.mjs" "<runtime-dir>" "<future-executable>" status
-node "<skill-dir>/scripts/drawio-mcp.mjs" "<runtime-dir>" "<future-executable>" tools
+future mcp add drawio-mechanism --command "<absolute-npx-executable>" \
+  --arg --yes --arg --ignore-scripts --arg --prefer-offline --arg "@drawio/mcp@1.13.1" \
+  --cwd "<absolute-private-temp-dir>" \
+  --env "PATH=<matching-Node-bin-on-the-effective-PATH>" \
+  --env "npm_config_cache=<absolute-private-temp-dir>" \
+  --env "npm_config_registry=https://registry.npmjs.org" \
+  --env "npm_config_audit=false" --env "npm_config_update_notifier=false" \
+  --env "DRAWIO_BROWSER=off" --env "DRAWIO_ICON_SERVICE_URL=off"
 ```
 
-Check for a successful handshake and the `list_pages`, `get_page`, and `set_page`
-tools, then continue the task. The launcher supplies a separate temporary
-`FUTURE_HOME` only to the CLI subprocess. The chosen runtime stays in its original
-directory and the user's existing MCP configuration is preserved.
+Register through the normal approval flow for the user-level MCP configuration.
+This pins the top-level package version. npm resolves its dependencies and
+caches them at first launch, which needs network access. Reuse the registration
+and cache on later runs. If the temporary directory was removed, inspect the
+registered path and restore the private directory or repair the registration
+through `future-mcp`. If execution or registration fails, give the actual
+reason and continue with native XML or evidence when practical.
 
-If setup fails, diagnose the reported source, permissions, or runtime error. For
-a denied installation, follow the approval result. Until MCP is ready, keep the
-author file and continue evidence work or a plain XML draft when appropriate.
+## Verify the server and check the version
 
-[Official MCP package and tools](https://github.com/jgraph/drawio-mcp/tree/main/mcp-tool-server)
+```sh
+future mcp status drawio-mechanism
+future mcp tools drawio-mechanism --query page
+npm view "@drawio/mcp@latest" version --json --registry https://registry.npmjs.org --cache "<absolute-private-temp-dir>" --fetch-retries=0 --fetch-timeout=5000 --no-update-notifier
+```
+
+Verify that the local page tools are available before starting a revision.
+Pass absolute paths to user-selected workspace files. Keep a single
+`future mcp serve` session for reading and writing multiple pages.
+
+Check the official latest version on drawing and revision requests, including
+when reusing a configured server. For a pinned npx registration, read the
+package version from its args in `future mcp list --json`. For a separately
+installed server, check the package manifest if available. If either lookup is
+unavailable, report which version could not be confirmed. Report a newer
+upstream release when found and use the verified pin for new registrations
+until the newer release has been tested with the page tools. Use the user's
+existing registration when it works, and change it only with their authorization.
+
+[Official draw.io MCP installation and tools](https://github.com/jgraph/drawio-mcp/tree/main/mcp-tool-server)

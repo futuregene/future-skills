@@ -1,5 +1,5 @@
 ---
-version: 0.1.5
+version: 0.2.0
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
@@ -13,13 +13,12 @@ category: docs
 ## Prepare the drawing tools
 
 Load the installed `future-mcp` Skill for MCP server discovery, status checks, tool
-schemas, calls, and error handling. On a drawing or revision request, follow
-[the setup reference](references/setup.md) to check for a newer official draw.io MCP
-release even when an installed server works. Default to a shared installation
-under the active FutureOS home so new workspaces can reuse it. Follow the
-requested scope and report the actual runtime path. If a prerequisite is blocked,
-explain the specific failure and continue with evidence or native draw.io XML
-when useful.
+schemas, calls, and error handling. Follow [the setup reference](references/setup.md)
+to reuse a ready local draw.io server or register the official pinned `npx`
+command with `future mcp add`. Check for a newer release even when the server
+works. Use a private temporary npm cache, and report the registered server and
+version. If setup is blocked, explain the specific failure and continue with
+evidence or native draw.io XML when useful.
 
 ## Draft from evidence
 
