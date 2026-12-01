@@ -78,6 +78,15 @@
     "description_zh": "跨多数据库搜索学术文献，按标识符获取全文内容",
     "scope": "general"
   },
+  "future-mechanism-diagram": {
+    "category": "docs",
+    "category_zh": "文档与设计",
+    "builtin": true,
+    "enabled": true,
+    "name_zh": "科研机制图",
+    "description_zh": "绘制带出处的可编辑 draw.io 机制图，协助启用本地绘图工具，支持接回人工手改稿做局部返修",
+    "scope": "general"
+  },
   "future-peer-review": {
     "category": "research",
     "category_zh": "科研与建模",
