@@ -6,6 +6,8 @@ Skill 先检查本地 draw.io MCP，发现缺失或不可用时调用 `future mc
 
 Skill 会复用兼容的 Node.js 和 npm，缺失时下载适合本机的官方 Node LTS 免安装包，校验 SHA-256 后解压到对应的 `runtime/node/` 目录。沙箱会话把运行时和依赖缓存放在 FutureOS 分配的 `<FUTURE_HOME>/mcp/sandbox/` 下，普通终端使用 `<FUTURE_HOME>/mcp/` 下受保护的目录。首次下载需要网络。确认握手和页面工具可用后才绘图。安装、修复或验证失败时，说明阻塞原因和解决方法并停止绘图。
 
-交付可编辑的 `.drawio` 文件和证据表。内部排版检查读取源图的节点、连线和几何数据，跳过图像渲染、预览和导出。在 macOS、Windows 或 Linux 上静态查找桌面版。未检测到时，随图提供 [draw.io 网页版 Device 模式](https://app.diagrams.net/?local=1) 和 [桌面版下载](https://github.com/jgraph/drawio-desktop/releases/latest)，方便作者打开本地文件返修。遇到不确定的学术问题，优先用 `future-paper` 检索并核对论文，必要时向作者确认。证据表汇总待作者复核的问题和实际引用的文献，便于返稿和整理参考文献。
+交付可编辑的 `.drawio` 文件、证据表和针对这张图的改图说明。实际用到的参考图如可从来源下载，会一并保存，并在证据表中注明原始链接、图号和参考用途。遇到不确定的学术问题，优先用 `future-paper` 检索并核对论文，必要时向作者确认。证据表汇总待作者复核的问题和实际引用的文献。内部排版检查读取源图的节点、连线和几何数据，跳过图像渲染、预览和导出。
+
+在用户实际打开图稿的 macOS、Windows 或 Linux 桌面上检查 `.drawio` 的默认打开方式。确认关联到 draw.io Desktop 时提示双击。已安装但关联不同或无法确认时，说明如何从桌面应用中打开文件。无法确认有桌面版时，给出网页版打开本地文件的步骤和桌面版下载地址。 [draw.io 网页版 Device 模式](https://app.diagrams.net/?local=1) · [桌面版下载](https://github.com/jgraph/drawio-desktop/releases/latest)
 
 安装 Skill 后，可以直接说「根据这些段落画一张可编辑的 draw.io 机制图，给每条关键连线标出出处」，或者「用我刚改好的图，只更新这一条箭头的说明」。

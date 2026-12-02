@@ -1,5 +1,5 @@
 ---
-version: 0.3.2
+version: 0.3.3
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
@@ -48,6 +48,12 @@ successful setup.
    Include a deduplicated **References cited** section for the papers actually cited.
    Verify authors, title, year, venue, and DOI or PMID with a link. Link each paper
    to the claims it supports so the researcher can reuse the bibliography in a manuscript.
+   When an original figure is directly used as a reference and the source makes
+   the image available for download, save a local copy in the workspace. Link
+   it from the evidence note with the original URL, figure or panel number,
+   and credit. Record the license when stated and which parts informed the new
+   drawing. If it cannot be downloaded, link to the figure or its location in
+   the paper.
 
 ## Continue from a hand-edited file
 
@@ -68,24 +74,10 @@ Inspect its XML for valid endpoints, page bounds, and overlaps detectable from
 cell geometry and edge waypoints. Summarize any questions the researcher still
 needs to resolve.
 
-Check for draw.io Desktop using file or installation metadata. Detect it on the
-local machine being inspected, without launching the app. Use the result only
-to decide which manual editing guidance to include with the files.
-
-- **macOS:** Look for `drawio` on PATH and `draw.io.app` in `/Applications` or
-  the user's Applications folder. For custom locations, query Spotlight for
-  bundle ID `com.jgraph.drawio.desktop` and confirm the bundle executable exists.
-- **Windows:** Look for `draw.io.exe` on PATH, in the `draw.io` directories
-  under Program Files, and under `%LOCALAPPDATA%\Programs\draw.io`. Check
-  installed app or Start menu records for Store and custom installs.
-- **Linux:** Look for `drawio` on PATH and in application launchers. When
-  available, check installed Flatpak ID `com.jgraph.drawio.desktop` and Snap
-  package `drawio`. An AppImage may be registered by a desktop launcher.
-
-If Desktop is missing or cannot be confirmed on the user's machine, include the
-[official draw.io web editor in Device mode](https://app.diagrams.net/?local=1).
-Tell the researcher to open their downloaded `.drawio` using **File → Open From
-→ Device**. Also provide the
-[official Desktop download](https://github.com/jgraph/drawio-desktop/releases/latest)
-for offline editing. A remote agent's app inventory applies to that host. Treat
-custom or portable installs outside the checked locations as unconfirmed.
+Link to the editable file, the evidence note, and any downloaded source figures.
+Add a short **How to edit** note specific to this drawing. Name the page to
+edit when there are several, explain how to update labels or move connected
+objects, and describe any groups the researcher can move together. For the
+opening instructions, follow [the file association reference](references/opening.md).
+Recommend double-click only when the user's desktop resolves this `.drawio`
+file to draw.io Desktop.
