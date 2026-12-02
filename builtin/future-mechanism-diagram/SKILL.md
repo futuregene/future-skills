@@ -1,5 +1,5 @@
 ---
-version: 0.3.3
+version: 0.3.4
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
@@ -14,6 +14,19 @@ Deliver the editable `.drawio` and its evidence table. Skip preview generation
 for both delivery and internal layout checks. This includes rendering, PNG or
 SVG export, screenshots, preview links, and launching draw.io Desktop or a
 browser to inspect the diagram. Validate the layout from the saved diagram XML.
+
+## Dependencies
+
+- **Drawing requires** the FutureOS `future mcp` CLI and the official local draw.io MCP
+  (`@drawio/mcp`) with `list_pages`, `get_page`, and `set_page`. Use the
+  `future-mcp` skill for MCP discovery, registration, and tool calls.
+- **The standard local MCP launch** uses Node.js, npm, and npx. Reuse a
+  compatible runtime. Load `future-software-install`
+  when a compatible runtime must be set up or repaired.
+- **Literature checks** use `future-paper` when the supplied material leaves a
+  mechanism uncertain or a paper, figure, or citation needs to be retrieved.
+- **Manual editing** uses draw.io Desktop or the draw.io web editor when the
+  researcher opens the delivered file.
 
 ## Prepare the drawing tools
 
