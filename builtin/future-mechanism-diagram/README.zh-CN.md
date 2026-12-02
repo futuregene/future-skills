@@ -11,6 +11,7 @@
 | 绘图与返修 | 用 `future-mcp` 指导调用 FutureOS 的 `future mcp` 命令。官方本地 draw.io MCP（`@drawio/mcp`）须提供 `list_pages`、`get_page` 和 `set_page`。 |
 | 运行环境 | 标准启动方式使用 Node.js、npm 和 npx。优先复用本机已有环境，缺失或不兼容时用 `future-software-install` 协助配置。 |
 | 核对文献 | 需要查论文、原图或核对机制时用 `future-paper`。 |
+| 可选图标 | 有匹配的器件或科研对象时，可从 Bioicons 按需检索并内嵌 SVG。 |
 | 人工编辑 | 作者可以用 draw.io 桌面版或网页版打开交付的文件。 |
 
 ## 工作方式
@@ -20,6 +21,8 @@ Skill 先检查本地 draw.io MCP，发现缺失或不可用时调用 `future mc
 Skill 会复用兼容的 Node.js 和 npm，缺失时下载适合本机的官方 Node LTS 免安装包，校验 SHA-256 后解压到对应的 `runtime/node/` 目录。沙箱会话把运行时和依赖缓存放在 FutureOS 分配的 `<FUTURE_HOME>/mcp/sandbox/` 下，普通终端使用 `<FUTURE_HOME>/mcp/` 下受保护的目录。首次下载需要网络。确认握手和页面工具可用后才绘图。安装、修复或验证失败时，说明阻塞原因和解决方法并停止绘图。
 
 交付可编辑的 `.drawio` 文件、证据表和针对这张图的改图说明。实际用到的参考图如可从来源下载，会一并保存，并在证据表中注明原始链接、图号和参考用途。遇到不确定的学术问题，优先用 `future-paper` 检索并核对论文，必要时向作者确认。证据表汇总待作者复核的问题和实际引用的文献。内部排版检查读取源图的节点、连线和几何数据，跳过图像渲染、预览和导出。
+
+当独立图标能让某个科研对象更易辨认时，技能会检索 Bioicons。索引按需获取并缓存在当前工作区，实际入图的 SVG 内嵌到源文件，同时保留原始素材，在证据表中记录作者、出处、许可和改动。模型可按对象含义选择，作者也可以要求先看候选。缺少合适图标时，仍用原生图形绘制。
 
 在用户实际打开图稿的 macOS、Windows 或 Linux 桌面上检查 `.drawio` 的默认打开方式。确认关联到 draw.io Desktop 时提示双击。已安装但关联不同或无法确认时，说明如何从桌面应用中打开文件。无法确认有桌面版时，给出网页版打开本地文件的步骤和桌面版下载地址。 [draw.io 网页版 Device 模式](https://app.diagrams.net/?local=1) · [桌面版下载](https://github.com/jgraph/drawio-desktop/releases/latest)
 

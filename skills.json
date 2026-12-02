@@ -84,7 +84,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "科研机制图",
-    "description_zh": "面向各学科绘制和返修可编辑的 draw.io 科研机制图，随图提供证据、引用文献和改图说明，并保存可下载的参考图",
+    "description_zh": "绘制和返修面向各学科的可编辑 draw.io 科研机制图，附证据、来源和改图说明，按需选用有明确许可的科学图标",
     "scope": "general"
   },
   "future-peer-review": {

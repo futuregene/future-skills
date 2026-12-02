@@ -1,5 +1,5 @@
 ---
-version: 0.3.6
+version: 0.3.7
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -36,6 +36,8 @@ browser to inspect the diagram. Validate the layout from the saved diagram XML.
   when a compatible runtime must be set up or repaired.
 - **Literature checks** use `future-paper` when the supplied material leaves a
   mechanism uncertain or a paper, figure, or citation needs to be retrieved.
+- **Optional illustrations** use the public Bioicons catalog when it has a
+  useful representation of a specific object in the figure.
 - **Manual editing** uses draw.io Desktop or the draw.io web editor when the
   researcher opens the delivered file.
 
@@ -66,6 +68,8 @@ successful setup.
    relationships as tentative or omit them from the confirmed path.
 2. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
    [official file format](https://www.drawio.com/docs/reference/file-format/).
+   When an icon can make a specific object clearer, follow
+   [the optional icon workflow](references/icons.md) to select a matching asset.
    Write each complete page through the local MCP's `set_page` tool. Give each
    entity and connector a stable ID. Use native shapes, text, and connectors
    with source and target IDs so the researcher can keep editing them.
@@ -106,6 +110,8 @@ object geometry and connector waypoints. Summarize any questions the
 researcher still needs to resolve.
 
 Link to the editable file, the evidence note, and any downloaded source figures.
+When the diagram uses icons, put the icon credits in the evidence note and
+include the source SVGs for later editing.
 Add a short **How to edit** note specific to this drawing. Name the page to
 edit when there are several, explain how to update labels or move connected
 objects, and describe any groups the researcher can move together. For the
