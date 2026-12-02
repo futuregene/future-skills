@@ -1,5 +1,5 @@
 ---
-version: 0.3.7
+version: 0.3.8
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -25,6 +25,8 @@ Deliver the editable `.drawio` and its evidence table. Skip preview generation
 for both delivery and internal layout checks. This includes rendering, PNG or
 SVG export, screenshots, preview links, and launching draw.io Desktop or a
 browser to inspect the diagram. Validate the layout from the saved diagram XML.
+Apply the [external material rules](#external-material) to every drawing and
+revision that uses reference figures or third-party assets.
 
 ## Dependencies
 
@@ -82,12 +84,27 @@ successful setup.
    Verify the author or issuing organization, title, year, and publication
    venue. Include a stable link or identifier, such as a DOI or report number,
    and connect each source to the claims it supports.
-   When an original figure is directly used as a reference and the source makes
-   the image available for download, save a local copy in the workspace. Link
-   it from the evidence note with the original URL, figure or panel number,
-   and credit. Record the license when stated and which parts informed the new
-   drawing. If it cannot be downloaded, link to the figure or its location in
-   the paper.
+
+## External material
+
+- **Reference figures.** Credit the original source with a link, figure or
+  panel number, and the parts that informed the drawing. Save the source
+  figure in the workspace when the provider makes it available for download,
+  and link the local copy in the evidence note. Record the license when stated.
+  If download is unavailable, link to the figure or its location in the paper.
+- **Assets used in the figure.** Before embedding or adapting an external
+  icon, photograph, illustration, or figure panel, confirm the terms for that
+  specific asset from its source or documented permission. Check that they
+  cover the intended reuse and any modification. If the terms are unclear
+  or unsuitable, use a suitable licensed asset or create an original graphic
+  with native draw.io shapes.
+- **Credits and source files.** In the evidence note, record every reused
+  asset's title, author or rights holder, source URL, license or permission,
+  figure location, and changes. Include the required credit and give the
+  researcher copy-ready caption wording when the license calls for it. Keep
+  source copies for later editing when their terms allow. On revision, carry
+  forward existing credits and update entries for assets added, replaced,
+  modified, or removed.
 
 ## Continue from a hand-edited file
 
@@ -109,9 +126,8 @@ Inspect its XML for valid endpoints, page bounds, and overlaps detectable from
 object geometry and connector waypoints. Summarize any questions the
 researcher still needs to resolve.
 
-Link to the editable file, the evidence note, and any downloaded source figures.
-When the diagram uses icons, put the icon credits in the evidence note and
-include the source SVGs for later editing.
+Link to the editable file, the evidence note, and any saved reference figures
+or source assets. Check the credits against the assets in the final file.
 Add a short **How to edit** note specific to this drawing. Name the page to
 edit when there are several, explain how to update labels or move connected
 objects, and describe any groups the researcher can move together. For the

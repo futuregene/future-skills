@@ -28,7 +28,7 @@ researcher asks to choose, show two or three relevant candidates with their
 source links and differences. Ask about meaningful distinctions if an
 unresolved choice would change the mechanism or the setup being depicted.
 
-## Embed and credit
+## Embed
 
 Give the icon a stable object ID and embed the local SVG in an image object
 whose aspect ratio follows the SVG viewBox. When constructing page XML,
@@ -39,10 +39,9 @@ Use the Base64 payload after the comma in the XML style. Keep the payload
 out of tool output and keep labels, mechanism geometry, and connectors as
 separate draw.io objects. Save and read back the page with the existing MCP.
 
-In the evidence note, list the used icon's object ID, title, author, source
-URL, license, and any visual edits. Include the required CC BY credit and
-describe modifications when applicable. Link the saved source SVGs so the
-researcher can edit or replace them later.
+Apply the skill's [external material rules](../SKILL.md#external-material)
+to each used icon. Use its draw.io object ID to locate it in the evidence
+note and link the saved SVG for later editing.
 
 [Bioicons catalog conventions](https://github.com/duerrsimon/bioicons/blob/main/CONTRIBUTING.md) ·
 [Icon credit guidance](https://github.com/duerrsimon/bioicons#credits) ·
