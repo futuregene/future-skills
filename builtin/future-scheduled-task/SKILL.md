@@ -1,22 +1,25 @@
 ---
-version: 0.3.0
+version: 0.4.0
 name: future-scheduled-task
 description: >
-  Create, edit, run and iterate scheduled tasks — a reusable prompt plus a trigger
-  (a schedule, or on demand) that runs at full permission and produces an ordinary
-  conversation. Use when the user asks for a recurring job, a scheduled reminder,
-  "every day / week / month …", a prompt they want to refine over several runs, or a
-  scheduled task to trigger from another agent. Also use it to fix a scheduled task
-  whose output keeps missing the mark.
+  Create, edit, run and iterate scheduled tasks — a reusable prompt or a shell
+  command, plus a trigger (a schedule, or on demand). A prompt run opens a
+  conversation and asks the agent; a command run executes a line directly and
+  records its exit code. Use when the user asks for a recurring job, a scheduled
+  reminder, "every day / week / month …", a script that should run on a
+  schedule, a prompt they want to refine over several runs, or a scheduled task
+  to trigger from another agent. Also use it to fix a scheduled task whose
+  output keeps missing the mark.
 category: tools
 allowed-tools: Bash(future:*)
 ---
 
 # Scheduled tasks
 
-A scheduled task is one durable unit of work: a **prompt**, a **working directory**, an
+A scheduled task is one durable unit of work: a **prompt** (run by the agent) or a
+**command** (a shell line run directly), a **working directory**, an
 optional **model / thinking level**, a **time zone its schedule is read in**, and a
-**trigger**. Each run opens (or reuses) an
+**trigger**. Each prompt run opens (or reuses) an
 ordinary conversation, runs at **full permission** with no approval prompts, and writes a
 run record. It runs on its trigger, and can always be run on demand as well. The prompt is
 the part that is hard to get right — this skill exists mainly to make the prompt good and
@@ -26,21 +29,42 @@ Not the same as `future goal`: a goal is a long-running objective with todos, ev
 gates. A scheduled task is one fixed action that finishes in a single run. If the user describes
 something multi-step that needs judgment between steps, that is a goal, not a scheduled task.
 
+### Prompt or command
+
+| | `--prompt` / `--prompt-file` | `--command "<line>"` |
+|---|---|---|
+| What runs | a conversation with the agent | the line, through `sh -c` (Windows: `cmd /C`) |
+| Model / thinking level | **required** | not used |
+| Cost | one model call per run | none |
+| Deadline | the agent's own | `--timeout 5m` (default 1 hour), after which the process is killed |
+| Success | the run produced an answer | exit code 0 |
+| Recorded | the answer, tools, prompt version | the shell output, `$ <line>` header, exit code |
+
+Choose a command when the work is a script that either succeeds or fails — a backup, an
+archive step, a fetch — because the exit code is then the record, instead of a model's
+retelling of it. Choose a prompt when the run needs to read, judge or write something the
+script cannot. A command's `cwd` is required and is where the line runs; `future task show`
+prints the line, the deadline and the directory, and `future task output <id>` still holds
+the captured stdout/stderr after the run settles. On a `future` from before this action
+existed, `--command` is refused as an unknown flag; there, a prompt that runs the script
+and reports its exit code is the fallback.
+
 ## 1. Before creating anything
 
 1. `future task list --json` — reuse an existing scheduled task rather than duplicating it.
 2. Settle the three things the user must decide, and ask only about what is genuinely
    ambiguous:
-   - **what** — the prompt (see §2);
+   - **what** — the prompt (see §2) or the command line;
    - **when** — manual (run on demand only) or a schedule;
-   - **where** — the working directory, **plus the model and the thinking level**. Both are
-     required on every create and edit — see below.
+   - **where** — the working directory, **plus, for a prompt task, the model and the
+     thinking level**. Both are required on every prompt create and edit — see below; a
+     command task uses neither.
 3. State the plan back before writing it, unless the user's message already carries all
    of it.
 
-### Never create a scheduled task without a model and a thinking level
+### Never create a prompt task without a model and a thinking level
 
-Both are required, and neither is checked for you. `future task add` accepts a missing,
+Both are required **for a prompt task**, and neither is checked for you. `future task add` accepts a missing,
 empty or nonexistent value and still prints `Created task …` with exit 0:
 
 | What was passed | Stored | What happens at run time |
@@ -62,8 +86,8 @@ reasoning you thought you asked for was off. Always pass **both**:
   is a reason to write `--thinking medium`, never a reason to leave the flag off: omitting
   it stores empty, not `medium`.
 
-Check the catalogue before you write, and read the task back after — the create command's
-output proves nothing:
+Check the catalogue before you write a prompt task, and read the task back after — the
+create command's output proves nothing:
 
 ```bash
 MODEL=future/deepseek-flash     # provider/model; must exist in the catalogue
@@ -83,22 +107,45 @@ future task add --name "…" --prompt-file draft.md --cwd "…" --daily --time 0
 future task show <id> --json | python3 -c "
 import json,sys
 t=json.load(sys.stdin); t=t.get('task',t)
+assert t['action'] == 'prompt', 'the task is not a prompt task'
 assert t['modelId'], 'modelId is empty — the flag did not land'
 assert t['thinkingLevel'], 'thinkingLevel is empty — the flag did not land'
 print('stored:', t['modelId'], t['thinkingLevel'])
 "
 ```
 
-`future task edit` takes the same two flags and **keeps** the stored values when they are
-omitted, so editing an existing task will not clear them. Tasks you did not create are the
-risk: one made by an older build, by a panel with the field left blank, or by another agent
-may already carry an empty `modelId`/`thinkingLevel`. Read it back, repair it with `edit`,
-and only then rely on its runs or hand it to the user.
+A command task has neither, but it has its own two things to read back — the line and
+where it runs:
 
-The desktop and phone editors already treat both as mandatory — no Default entry, and an
-empty field is rejected by name. The CLI is the only way to create a task without them, so
-coming through the CLI is not a reason to hold to a lower standard: the task you create
-this way lands in the same store and runs with the same consequences.
+```bash
+future task add --name "nightly archive" \
+  --command "./scripts/archive.sh --since yesterday" --timeout 30m \
+  --cwd "…" --daily --time 23:30
+
+future task show <id> --json | python3 -c "
+import json,sys
+t=json.load(sys.stdin); t=t.get('task',t)
+assert t['action'] == 'command', 'the task is not a command task'
+assert t['command'] == './scripts/archive.sh --since yesterday', t['command']
+assert t['cwd'], 'a command task needs the directory the line runs in'
+assert t['nextDueAt'], 'no next run: the trigger did not land'
+print('stored:', t['command'], '|', t['commandTimeoutSecs'] or 'default deadline')
+"
+```
+
+`future task edit` takes the same flags and **keeps** the stored values when they are
+omitted, so editing an existing task will not clear them. `--command` turns a prompt task
+into a command one (the prompt text is kept, and `--prompt` switches back); `--timeout`
+retargets an existing command's deadline and is refused alongside `--prompt`. Tasks you
+did not create are the risk: one made by an older build, by a panel with the field left
+blank, or by another agent may already carry an empty `modelId`/`thinkingLevel`. Read it
+back, repair it with `edit`, and only then rely on its runs or hand it to the user.
+
+The desktop and phone editors already treat both as mandatory for a prompt task — no
+Default entry, and an empty field is rejected by name. The CLI is the only way to create
+a task without them, so coming through the CLI is not a reason to hold to a lower
+standard: the task you create this way lands in the same store and runs with the same
+consequences.
 
 The run envelope (§5) echoes the resolved settings, so a run's own record shows the model
 and level — but remember that an id which does not exist is echoed verbatim rather than
@@ -111,10 +158,12 @@ desktop has picked the request up. Say this when the user expects an immediate r
 and use `--wait` when you want to read the outcome. (Pressing *Run now* in the desktop or
 phone panel is different: that host wakes its own loop, so the run starts at once.)
 
-## 2. How to write the prompt
+## 2. How to write the prompt (prompt tasks)
 
 The prompt runs with nobody watching. These constraints are not style preferences — a
-task that violates them fails in ways the user cannot see.
+task that violates them fails in ways the user cannot see. (A command task has no prompt:
+skip this section, and keep the line short, idempotent and explicit about what it prints
+and which exit code means done — see §5.)
 
 1. **Self-contained.** Never rely on this conversation. Say what to work on, where, and
    what "done" means. Date and time arrive in the injected envelope (see §5) — refer to
@@ -146,7 +195,7 @@ are cheap.
 |---|---|
 | Only ever run on demand, or called by another task/agent | `--manual` (also the default with no trigger flag) |
 | One specific date and time | `--at "2026-12-24 09:00" --timezone Asia/Shanghai` |
-| Every N minutes / hours / days | `--every 30m` |
+| Every N seconds / minutes / hours / days | `--every 30s` (one second is the floor; 1–59s is the only range that needs seconds) or `--every 30m` |
 | Every day | `--daily --time 09:00 --timezone Asia/Shanghai` |
 | Selected weekdays | `--weekly --days mon,wed,fri --time 10:00 --timezone Asia/Shanghai` |
 | A day each month | `--monthly --day 31 --time 09:00 --timezone Asia/Shanghai` |
@@ -159,7 +208,10 @@ the task is edited from another device. Without `--timezone` the schedule follow
 host's zone — resolved whenever the next slot is computed, so it moves with the machine —
 and a host whose zone cannot be read falls back to `Asia/Shanghai`. `--every` is an
 interval anchored to a moment rather than a wall-clock time, so the zone does not affect
-it. `future task show` prints the zone a task actually has; an edit that changes the zone
+it. Its granularity is seconds: the host sleeps until the next slot instead of polling on
+a fixed minute cadence, so `--every 5s` really fires every five seconds (a run that
+overlaps its own next slot finishes first, and the schedule resumes on the next grid point
+— missed intervals are not replayed). `future task show` prints the zone a task actually has; an edit that changes the zone
 re-resolves the next slot, and a name nobody can resolve is refused rather than replaced.
 A build from before this flag existed rejects it as an unknown flag — on such a `future`,
 read `future task show` to confirm the zone a task ended up with, since the flag is not
@@ -176,7 +228,10 @@ A task has no dependencies on other tasks: what starts it is its own schedule (o
 `run`). Work that has to wait for another task's *result* is chained by the user, or
 belongs to `future goal`.
 
-## 4. Session policy
+## 4. Session policy (prompt tasks)
+
+A command task opens no conversation, so none of these settings do anything on it; the
+desktop and phone forms hide them. For a prompt task:
 
 - `--session new` (default): a fresh conversation per run. Use for independent jobs —
   a daily report, a fetch, a check.
@@ -195,7 +250,7 @@ belongs to `future goal`.
 
 ## 5. What the task sees at run time
 
-Every run's first message is the envelope, then your prompt under `Instruction:`, then a
+Every prompt run's first message is the envelope, then your prompt under `Instruction:`, then a
 completion contract:
 
 ```
@@ -219,14 +274,28 @@ is 09:00 in Shanghai rather than in whatever zone the reader sits in. A chat con
 (`--conversation chat`) runs in the conversation's own temporary workspace, so the
 envelope has no `cwd=` line; a workspace conversation always has one.
 
+### What a command run produces
+
+A command task opens no conversation, so there is no envelope and no completion contract.
+The line runs through the platform shell in the task's directory with `FUTURE_TASK_ID` in
+its environment and stdin closed (nothing can wait for input), and the run records:
+
+- the shell output, prefixed with `$ <line>`, as both the summary and the saved text;
+- the exit code: `0` is `completed`, anything else is `failed` with `exit code N`;
+- `command_succeeded` / `command_failed` as the finish reason; a deadline kill is
+  `timeout` and a line that cannot start at all is `error` (`[COMMAND_SPAWN]`).
+
+So the line itself has to say what happened: print what the user needs on stdout or
+stderr, and let the exit code carry pass/fail. Nothing rewrites it into prose afterwards.
+
 ## 6. Inspecting what a task actually did
 
 ```bash
 future task runs <id> --limit 20 --json     # run ledger: status, times, version, summary
-future task output <run-id>                 # the full answer behind a summary (--tail N)
+future task output <run-id>                 # the full answer (or shell output) behind a summary (--tail N)
 future task show <id> --json                # definition + latest run
-future task show <id> --prompt              # the effective prompt
-future task prompt log <id>                 # prompt versions, oldest first
+future task show <id> --prompt              # the effective prompt (a command task prints its line)
+future task prompt log <id>                 # prompt versions, oldest first (empty for a command task)
 ```
 
 A run's ledger entry holds a *truncated* summary (the head and tail, 2000 characters).
@@ -252,7 +321,7 @@ future task prompt revert <id>              # back to the previous version
 
 `run --wait --json` answers with `status`, `runId`, `threadId` and `resultSummary` — read
 `resultSummary` (not `summary`) for the run's outcome, and `threadId` to open the
-conversation.
+conversation (a command run has no `threadId`: read `resultSummary` instead).
 
 1. Write the prompt to a draft file, run it with `--wait`, and read the conversation.
 2. Judge the actual output against the acceptance criteria in the prompt — not against
@@ -266,6 +335,10 @@ conversation.
 5. `future task enable|disable <id>` pauses a task without deleting it (a paused schedule
    keeps its next slot, so re-enabling resumes rather than never firing again), and
    `future task remove <id> --yes` deletes it, keeping its runs and conversations.
+
+A command task has no prompt versions and no conversation: improve it by editing the line
+(`future task edit <id> --command "…"`, `--timeout 30m`) and running it again. `feedback`
+still attaches a verdict to the run; judge it by the recorded output and exit code.
 
 ## 8. Being triggered by, and triggering, other work
 
@@ -284,5 +357,7 @@ run ledger records every trigger with its origin so anything can be audited afte
 
 ## 9. Full permission
 
-The conversation a task opens has `permission_level=all` and no sandbox. Say this plainly
-when creating a task with side effects; never hide it behind "it runs automatically".
+The conversation a prompt task opens has `permission_level=all` and no sandbox. A command
+task has no conversation at all: its line runs as the user's own process, with no approval
+step and no sandbox either. Say this plainly when creating either kind with side effects;
+never hide it behind "it runs automatically".
