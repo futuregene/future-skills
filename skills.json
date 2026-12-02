@@ -78,6 +78,15 @@
     "description_zh": "跨多数据库搜索学术文献，按标识符获取全文内容",
     "scope": "general"
   },
+  "future-mechanism-diagram": {
+    "category": "docs",
+    "category_zh": "文档与设计",
+    "builtin": true,
+    "enabled": true,
+    "name_zh": "科研机制图",
+    "description_zh": "绘制和返修面向各学科的可编辑 draw.io 科研机制图，附证据和改图说明，记录外部素材的出处、许可与署名",
+    "scope": "general"
+  },
   "future-peer-review": {
     "category": "research",
     "category_zh": "科研与建模",
@@ -111,7 +120,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "MCP 服务器",
-    "description_zh": "通过 future mcp CLI 使用 MCP 服务器：查看、添加或移除 ~/.future/mcp.json 中的服务器，先检查其是否可用，再检索某个服务器的工具、读取参数 schema 并按 schema 调用；启动昂贵的服务器可用 serve 长驻一个会话，列出与结果都有分页与字节上限",
+    "description_zh": "使用 future mcp 管理普通终端和沙箱共用的 MCP 注册表，通过 status 验证服务器，查找工具、读取参数 schema 并调用。通过 serve 复用启动较慢的服务器会话",
     "scope": "general"
   },
   "future-skill-creator": {
