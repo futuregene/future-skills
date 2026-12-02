@@ -20,9 +20,9 @@ files. Each line contains one request. The server exits when stdin closes.
 Build a `set_page` request with the same `path` and `page` and a `content` string
 containing the entire updated `mxGraphModel`. Serialize the request as JSON so XML
 and label escapes are preserved. Restrict calls to user-selected files in the
-workspace. The server replaces a page, so use scoped edits to the retrieved XML and
-leave the other cells, layers, styles, and waypoints intact. When practical send
-`set_page` and a follow-up `get_page` in the same session.
+workspace. The server replaces a page, so use scoped edits to the retrieved XML
+and preserve the other shapes, connectors, layers, styles, and waypoints. When
+practical, send `set_page` and a follow-up `get_page` in the same session.
 
 Compare the revised page with the source. Check the intended changes, endpoint
 references, layout and annotations outside the requested edit, and preservation
