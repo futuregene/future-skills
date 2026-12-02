@@ -1,10 +1,20 @@
 ---
-version: 0.3.4
+version: 0.3.5
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable scientific mechanism diagrams and biological pathways
   in draw.io. Use for .drawio drafts from papers or notes, or to continue revising a
   researcher's hand-edited mechanism figure. Deliver the editable file and traceable evidence.
+metadata:
+  requires:
+    bins: [future]
+    mcp:
+      - package: "@drawio/mcp"
+        tools: [list_pages, get_page, set_page]
+  orchestrates:
+    - future-mcp
+    - future-software-install
+    - future-paper
 category: docs
 ---
 

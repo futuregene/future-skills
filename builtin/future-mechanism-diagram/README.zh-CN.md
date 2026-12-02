@@ -4,6 +4,8 @@
 
 ## 依赖
 
+`SKILL.md` 的元数据记录绘图工具和协作技能，下面列出各依赖的用途。FutureOS 在运行绘图流程时按需检查和准备环境。
+
 | 用途 | 依赖 |
 | --- | --- |
 | 绘图与返修 | 用 `future-mcp` 指导调用 FutureOS 的 `future mcp` 命令。官方本地 draw.io MCP（`@drawio/mcp`）须提供 `list_pages`、`get_page` 和 `set_page`。 |
