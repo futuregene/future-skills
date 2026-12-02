@@ -156,7 +156,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "定时任务",
-    "description_zh": "创建、编辑、运行并迭代定时任务：可复用提示词 + 定时或手动触发，全权限运行并生成会话",
+    "description_zh": "创建、编辑、运行并迭代定时任务：可复用提示词或一条 shell 命令 + 定时或手动触发，全权限运行并记录结果与退出码",
     "scope": "general"
   },
   "future-versioning": {
