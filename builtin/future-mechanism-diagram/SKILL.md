@@ -1,5 +1,5 @@
 ---
-version: 0.3.8
+version: 0.3.9
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -68,14 +68,18 @@ successful setup.
    Ask the researcher a focused question when their answer would change the model
    or a key relationship. Continue with the supported parts. Mark unresolved
    relationships as tentative or omit them from the confirmed path.
-2. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
+2. If a new or redrawn diagram depicts physical objects or structures, such
+   as membranes, geologic layers, materials, or apparatus, choose representative
+   objects and run the [icon lookup workflow](references/icons.md) before
+   laying out the page. Do this even when the researcher did not name an icon
+   library. Use suitable licensed matches. A native-only request or a diagram
+   of abstract relationships can proceed directly to native shapes.
+3. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
    [official file format](https://www.drawio.com/docs/reference/file-format/).
-   When an icon can make a specific object clearer, follow
-   [the optional icon workflow](references/icons.md) to select a matching asset.
    Write each complete page through the local MCP's `set_page` tool. Give each
    entity and connector a stable ID. Use native shapes, text, and connectors
    with source and target IDs so the researcher can keep editing them.
-3. Save a companion Markdown evidence table keyed by page and connector ID. Give
+4. Save a companion Markdown evidence table keyed by page and connector ID. Give
    each key relationship a source and a locator such as a figure or section number.
    Include a **Needs researcher review** section for remaining questions. Identify
    the affected object or connector, what is unresolved, and how the figure

@@ -14,7 +14,10 @@ function assetId(record) {
 }
 
 function candidate(record) {
-  const encodedName = fields.map((field) => encodeURIComponent(record[field])).join('/');
+  // The Bioicons index displays underscores in author directory names as spaces.
+  const authorDirectory = record.author.replaceAll(' ', '_');
+  const pathSegments = [record.license, record.category, authorDirectory, record.name];
+  const encodedName = pathSegments.map(encodeURIComponent).join('/');
   return {
     id: assetId(record),
     name: record.name,
