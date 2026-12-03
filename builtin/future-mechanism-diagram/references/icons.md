@@ -10,24 +10,36 @@ illustration exists, or when the figure needs an explicit schematic symbol.
 
 ## Search and download
 
-From the drawing workspace, run the bundled helper with the compatible Node
-executable resolved during [MCP setup](setup.md). Replace `<skill-dir>` with the
-installed skill's absolute directory. Search for a concrete object using a
-short English query.
+Choose the library that is likely to depict the specific object accurately.
+Bioicons is a good starting point for cells, tissues, organs, and common lab
+supplies. It includes some Servier Medical Art SVGs. SciDraw is a good starting
+point for model organisms, neuroscience, and experimental or imaging
+equipment. Try the other library when the first result set has no suitable
+match.
+
+From the drawing workspace, use the Node executable resolved during
+[MCP setup](setup.md). Replace `<skill-dir>` with the installed skill's
+absolute directory. Search for a concrete object using a short English query.
 
 ```sh
 node "<skill-dir>/scripts/bioicons.mjs" search "beaker water"
 node "<skill-dir>/scripts/bioicons.mjs" fetch "<candidate-id>"
+node "<skill-dir>/scripts/scidraw.mjs" search "confocal microscope"
+node "<skill-dir>/scripts/scidraw.mjs" fetch "<candidate-id>"
 ```
 
-The helper caches the public index in the workspace and returns up to five
-matching CC0 or CC BY icons, with IDs, names, authors, licenses, and source
-links. Check the visual meaning of each plausible match before using it.
-Fetch only the selected icons. The helper saves the original SVGs
-under `assets/bioicons/` and reports their paths. If the index or SVG is
-unavailable, or the matches would misrepresent the object, continue with
-native shapes through the same local MCP. When a lookup yielded no usable
-icon, record the brief reason in the evidence note.
+Bioicons uses a workspace-cached catalog. SciDraw searches its public API and
+returns up to five licensed SVG candidates. Check that a plausible candidate
+represents the intended object, then fetch the selected ID with the same
+helper that returned it. The helpers save the original SVGs under
+`assets/bioicons/` or `assets/scidraw/` and report their paths. Use the SciDraw
+fetch result for credits. It has the full author list, artwork page, license
+link, and DOI when available. Credit Bioicons assets under the license of
+the specific entry, including the recorded version for a Servier asset.
+
+When the sources are unavailable or there is no scientifically suitable match,
+use native shapes through the same local draw.io MCP and record the brief
+reason in the evidence note.
 
 Use the best matching icon directly when its meaning is clear. When the
 researcher asks to choose, show two or three relevant candidates with their
@@ -51,4 +63,5 @@ note and link the saved SVG for later editing.
 
 [Bioicons catalog conventions](https://github.com/duerrsimon/bioicons/blob/main/CONTRIBUTING.md) ·
 [Icon credit guidance](https://github.com/duerrsimon/bioicons#credits) ·
+[SciDraw API](https://scidraw.io/api/schema/) · [SciDraw licensing](https://scidraw.io/licensing) ·
 [Editing imported images in draw.io](https://www.drawio.com/docs/manual/insert/add-images/)
