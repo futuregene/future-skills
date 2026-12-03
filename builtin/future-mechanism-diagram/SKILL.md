@@ -1,5 +1,5 @@
 ---
-version: 0.3.9
+version: 0.4.0
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -38,8 +38,9 @@ revision that uses reference figures or third-party assets.
   when a compatible runtime must be set up or repaired.
 - **Literature checks** use `future-paper` when the supplied material leaves a
   mechanism uncertain or a paper, figure, or citation needs to be retrieved.
-- **Optional illustrations** use the public Bioicons catalog when it has a
-  useful representation of a specific object in the figure.
+- **Optional illustrations** can come from Bioicons or SciDraw. Choose the
+  source based on the object and use the Node runtime already resolved for
+  draw.io setup.
 - **Manual editing** uses draw.io Desktop or the draw.io web editor when the
   researcher opens the delivered file.
 

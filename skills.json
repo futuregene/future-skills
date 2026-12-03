@@ -84,7 +84,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "科研机制图",
-    "description_zh": "绘制和返修面向各学科的可编辑 draw.io 科研机制图，附证据和改图说明，记录外部素材的出处、许可与署名",
+    "description_zh": "绘制和返修面向各学科的可编辑 draw.io 科研机制图，按对象检索 Bioicons 或 SciDraw 素材，附证据、改图说明和素材署名",
     "scope": "general"
   },
   "future-peer-review": {
