@@ -1,9 +1,12 @@
-# Select optional icons
+# Look up and select icons
 
 Use icons for specific objects the reader needs to recognize. Match the
-object's scientific meaning first. For example, a plain beaker and a beaker
-with a stir bar describe different setups. If Bioicons has no suitable match
-for the field or object, draw that object with native shapes.
+object's scientific meaning first. Select up to three concrete objects for
+the first lookup. If an exact technical term returns no match, try the
+corresponding generic structure when it would still be accurate. For example,
+a generic membrane can help orient a diagram even when the named transporter
+has no matching icon. Use native shapes for named molecules unless a matching
+illustration exists, or when the figure needs an explicit schematic symbol.
 
 ## Search and download
 
@@ -19,9 +22,12 @@ node "<skill-dir>/scripts/bioicons.mjs" fetch "<candidate-id>"
 
 The helper caches the public index in the workspace and returns up to five
 matching CC0 or CC BY icons, with IDs, names, authors, licenses, and source
-links. Fetch only the selected icons. The helper saves the original SVGs
+links. Check the visual meaning of each plausible match before using it.
+Fetch only the selected icons. The helper saves the original SVGs
 under `assets/bioicons/` and reports their paths. If the index or SVG is
-unavailable, continue with native shapes through the same local MCP.
+unavailable, or the matches would misrepresent the object, continue with
+native shapes through the same local MCP. When a lookup yielded no usable
+icon, record the brief reason in the evidence note.
 
 Use the best matching icon directly when its meaning is clear. When the
 researcher asks to choose, show two or three relevant candidates with their
