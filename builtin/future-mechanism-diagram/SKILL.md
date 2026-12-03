@@ -1,11 +1,11 @@
 ---
-version: 0.4.0
+version: 0.5.0
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
   disciplines. Use for diagrams of processes, interactions, and causal mechanisms
-  based on papers, notes, or a researcher's hand-edited figure. Deliver the editable
-  file and traceable evidence.
+  based on papers, notes, sketches, supplied artwork, or a hand-edited figure.
+  Deliver the editable file and traceable evidence.
 metadata:
   requires:
     bins: [future]
@@ -38,9 +38,9 @@ revision that uses reference figures or third-party assets.
   when a compatible runtime must be set up or repaired.
 - **Literature checks** use `future-paper` when the supplied material leaves a
   mechanism uncertain or a paper, figure, or citation needs to be retrieved.
-- **Optional illustrations** can come from Bioicons or SciDraw. Choose the
-  source based on the object and use the Node runtime already resolved for
-  draw.io setup.
+- **Optional library illustrations** come from the FutureOS asset mirror,
+  which serves Bioicons, SciDraw, and Sciicons. Use the Node runtime already
+  resolved for draw.io setup.
 - **Manual editing** uses draw.io Desktop or the draw.io web editor when the
   researcher opens the delivered file.
 
@@ -57,8 +57,10 @@ successful setup.
 
 ## Draft from evidence
 
-1. Inspect the supplied papers or notes. Use `future-paper` to resolve gaps in
-   the evidence. Find the relevant passage, figure, or dataset by its citation,
+1. Start with the researcher's supplied assets and sketches. Use a sketch as
+   the first reference for layout, grouping, sequence, and visual emphasis.
+   Inspect the accompanying papers or notes. Use `future-paper` to resolve gaps
+   in the evidence. Find the relevant passage, figure, or dataset by its citation,
    DOI, or another stable identifier. For each key relationship, use the field's
    terminology to state what the connector means, such as transport, reaction,
    feedback, or causal influence. Verify its direction and whether the evidence
@@ -69,12 +71,13 @@ successful setup.
    Ask the researcher a focused question when their answer would change the model
    or a key relationship. Continue with the supported parts. Mark unresolved
    relationships as tentative or omit them from the confirmed path.
-2. If a new or redrawn diagram depicts physical objects or structures, such
-   as membranes, geologic layers, materials, or apparatus, choose representative
-   objects and run the [icon lookup workflow](references/icons.md) before
-   laying out the page. Do this even when the researcher did not name an icon
-   library. Use suitable licensed matches. A native-only request or a diagram
-   of abstract relationships can proceed directly to native shapes.
+2. Prefer suitable assets supplied by the researcher. For remaining physical
+   objects in new or redrawn figures, use the [icon lookup workflow](references/icons.md)
+   before laying out the page. Retrieve the search index first and download an
+   archive only after selecting a suitable icon. Keep the illustration style
+   consistent across the figure, following any style direction the researcher
+   gives. A native-only request or a diagram of abstract relationships can
+   proceed directly to native shapes.
 3. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
    [official file format](https://www.drawio.com/docs/reference/file-format/).
    Write each complete page through the local MCP's `set_page` tool. Give each
@@ -92,6 +95,9 @@ successful setup.
 
 ## External material
 
+- **Researcher-supplied material.** Identify original work as
+  researcher-supplied in the evidence note. Apply the asset credit rules to
+  third-party material that the researcher supplied.
 - **Reference figures.** Credit the original source with a link, figure or
   panel number, and the parts that informed the drawing. Save the source
   figure in the workspace when the provider makes it available for download,

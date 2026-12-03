@@ -84,7 +84,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "科研机制图",
-    "description_zh": "绘制和返修面向各学科的可编辑 draw.io 科研机制图，按对象检索 Bioicons 或 SciDraw 素材，附证据、改图说明和素材署名",
+    "description_zh": "按用户手稿和素材绘制或返修可编辑的 draw.io 科研机制图，支持 FutureOS 国内素材源，附证据、改图说明和素材署名",
     "scope": "general"
   },
   "future-peer-review": {

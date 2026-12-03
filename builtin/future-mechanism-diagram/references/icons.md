@@ -10,36 +10,46 @@ illustration exists, or when the figure needs an explicit schematic symbol.
 
 ## Search and download
 
-Choose the library that is likely to depict the specific object accurately.
-Bioicons is a good starting point for cells, tissues, organs, and common lab
-supplies. It includes some Servier Medical Art SVGs. SciDraw is a good starting
-point for model organisms, neuroscience, and experimental or imaging
-equipment. Try the other library when the first result set has no suitable
-match.
+Use suitable artwork supplied by the researcher first. Let their sketch or
+existing figure guide the composition and illustration style. For objects
+still missing, choose the library likely to depict the object accurately.
+Bioicons covers cells, tissues, organs, and common lab supplies. SciDraw
+covers model organisms, neuroscience, and experimental or imaging equipment.
+Sciicons can add circuit symbols, materials and physics illustrations,
+analytical chemistry, and machine learning.
+
+Prefer assets from the same original collection, artist, or series within
+one figure. Check line weight, palette, and whether they are flat icons or
+detailed illustrations. Some libraries aggregate multiple artists, so use the
+returned author and source library to keep a style together. Look in another
+library for a missing object if the candidate fits the figure. Follow an
+explicit request for mixed styles or a particular illustration.
 
 From the drawing workspace, use the Node executable resolved during
 [MCP setup](setup.md). Replace `<skill-dir>` with the installed skill's
 absolute directory. Search for a concrete object using a short English query.
 
 ```sh
-node "<skill-dir>/scripts/bioicons.mjs" search "beaker water"
-node "<skill-dir>/scripts/bioicons.mjs" fetch "<candidate-id>"
-node "<skill-dir>/scripts/scidraw.mjs" search "confocal microscope"
-node "<skill-dir>/scripts/scidraw.mjs" fetch "<candidate-id>"
+node "<skill-dir>/scripts/research-assets.mjs" search bioicons "stomach" --style "Servier"
+node "<skill-dir>/scripts/research-assets.mjs" search scidraw "confocal microscope"
+node "<skill-dir>/scripts/research-assets.mjs" search sciicons "HPLC chromatogram"
+node "<skill-dir>/scripts/research-assets.mjs" fetch bioicons "<candidate-id>" "<another-id-from-the-same-library>"
 ```
 
-Bioicons uses a workspace-cached catalog. SciDraw searches its public API and
-returns up to five licensed SVG candidates. Check that a plausible candidate
-represents the intended object, then fetch the selected ID with the same
-helper that returned it. The helpers save the original SVGs under
-`assets/bioicons/` or `assets/scidraw/` and report their paths. Use the SciDraw
-fetch result for credits. It has the full author list, artwork page, license
-link, and DOI when available. Credit Bioicons assets under the license of
-the specific entry, including the recorded version for a Servier asset.
+Search downloads or reuses the selected library's JSON index from
+`https://dl.future-os.cn/draw/` and returns matching SVG candidates. Check
+what a candidate depicts, then fetch selected IDs using the library that
+returned them. Fetch uses the index to validate IDs before downloading the
+matching ZIP. The helper verifies the ZIP and selected file against the
+index, caches the ZIP in the workspace, and saves only selected SVGs under
+`assets/<library>/`. It returns each local file path and the source, author,
+license, credit, and DOI when available. The mirror supplies the file bytes
+and the original source supplies the artwork credit.
 
-When the sources are unavailable or there is no scientifically suitable match,
-use native shapes through the same local draw.io MCP and record the brief
-reason in the evidence note.
+If a selected SVG fails validation, try another scientifically suitable
+candidate. If the mirror is unavailable or no suitable icon exists, use
+researcher-supplied assets or native shapes through the same local draw.io
+MCP. Record the brief reason in the evidence note.
 
 Use the best matching icon directly when its meaning is clear. When the
 researcher asks to choose, show two or three relevant candidates with their
@@ -61,7 +71,4 @@ Apply the skill's [external material rules](../SKILL.md#external-material)
 to each used icon. Use its draw.io object ID to locate it in the evidence
 note and link the saved SVG for later editing.
 
-[Bioicons catalog conventions](https://github.com/duerrsimon/bioicons/blob/main/CONTRIBUTING.md) ·
-[Icon credit guidance](https://github.com/duerrsimon/bioicons#credits) ·
-[SciDraw API](https://scidraw.io/api/schema/) · [SciDraw licensing](https://scidraw.io/licensing) ·
 [Editing imported images in draw.io](https://www.drawio.com/docs/manual/insert/add-images/)
