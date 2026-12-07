@@ -1,12 +1,10 @@
 # Look up and select icons
 
 Use icons for specific objects the reader needs to recognize. Match the
-object's scientific meaning first. Select up to three concrete objects for
-the first lookup. If an exact technical term returns no match, try the
-corresponding generic structure when it would still be accurate. For example,
-a generic membrane can help orient a diagram even when the named transporter
-has no matching icon. Use native shapes for named molecules unless a matching
-illustration exists, or when the figure needs an explicit schematic symbol.
+object's scientific meaning first. Start with the objects that contribute
+most to the explanation. If an exact technical term returns no match, try a
+more general depiction when it would still be accurate. Use native shapes
+where the figure needs an exact structure or a standard schematic symbol.
 
 ## Search and download
 
@@ -67,7 +65,7 @@ Use the Base64 payload after the comma in the XML style. Keep the payload
 out of tool output and keep labels, mechanism geometry, and connectors as
 separate draw.io objects. Save and read back the page with the existing MCP.
 
-Apply the skill's [external material rules](../SKILL.md#external-material)
+Apply the skill's [external material rules](external-material.md)
 to each used icon. Use its draw.io object ID to locate it in the evidence
 note and link the saved SVG for later editing.
 
