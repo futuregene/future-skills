@@ -1,5 +1,5 @@
 ---
-version: 0.7.0
+version: 0.7.1
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -33,8 +33,9 @@ revision that uses reference figures or third-party assets.
 When the researcher asks for a score or a version comparison, use the fixed
 [mechanism diagram scoring rubric](references/scoring.md). For a read-only
 review, inspect the saved `.drawio` XML and the companion evidence files
-directly when available. Use the drawing setup for requests that create or
-modify the figure.
+directly when available. Use the [page bounds check](references/page-layout.md)
+when assessing layout. Use the drawing setup for requests that create or modify
+the figure.
 
 ## Dependencies
 
@@ -159,11 +160,13 @@ Read the final saved page through the local draw.io MCP before delivery.
 Follow the main path in the saved XML. Confirm that arrowheads reach the
 intended structures and that labels, equations, legends, and evidence rows
 agree on each claim and its scope. Inspect endpoint bindings, page bounds,
-and overlaps detectable from object geometry and connector waypoints. Resolve
-group coordinates to page coordinates when checking a grouped object. Check
-that key labels fit their available space, using the intended figure width
-when known. Match the embedded assets to their credits. Summarize any
-questions the researcher still needs to resolve.
+and overlaps detectable from object geometry and connector waypoints. Follow
+the [page bounds check](references/page-layout.md) on every changed page. Resolve
+grouped objects using the saved coordinate mode, then compare the full content
+extent with the intended page. Correct unintended outliers and read back the
+page again before delivery. Check that key labels fit their available space,
+using the intended figure width when known. Match the embedded assets to
+their credits. Summarize any questions the researcher still needs to resolve.
 
 Link to the editable file, the evidence note, and any saved reference figures
 or source assets.
