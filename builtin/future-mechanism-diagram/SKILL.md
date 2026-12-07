@@ -1,11 +1,11 @@
 ---
-version: 0.7.1
+version: 0.8.0
 name: future-mechanism-diagram
 description: >
-  Create, revise, and check editable draw.io mechanism diagrams for research across
-  disciplines. Use for diagrams of processes, interactions, and causal mechanisms
-  based on papers, notes, sketches, supplied artwork, or a hand-edited figure.
-  Deliver the editable file and traceable evidence.
+  Create, revise, or review editable draw.io figures that explain research
+  mechanisms across disciplines. Use papers, data, notes, sketches, or a
+  researcher-edited figure to build a legible mechanism with traceable
+  evidence and objects the researcher can move and edit.
 metadata:
   requires:
     bins: [future]
@@ -21,160 +21,137 @@ category: docs
 
 # Scientific Mechanism Diagrams
 
-Deliver the editable `.drawio` and its evidence table. Skip preview generation
-for both delivery and internal layout checks. This includes rendering, PNG or
-SVG export, screenshots, preview links, and launching draw.io Desktop or a
-browser to inspect the diagram. Validate the layout from the saved diagram XML.
-Apply the [external material rules](#external-material) to every drawing and
-revision that uses reference figures or third-party assets.
+For drawing and revision requests, deliver an editable `.drawio` file, a
+companion evidence note, and a short explanation of how to edit this figure.
+Inspect page XML for layout. Skip rendering, previews, image export, and
+launching an editor to check the figure.
 
-## Score or compare saved figures
+## Choose the workflow
 
-When the researcher asks for a score or a version comparison, use the fixed
-[mechanism diagram scoring rubric](references/scoring.md). For a read-only
-review, inspect the saved `.drawio` XML and the companion evidence files
-directly when available. Use the [page bounds check](references/page-layout.md)
-when assessing layout. Use the drawing setup for requests that create or modify
-the figure.
+- **Create or revise.** Verify the official local draw.io MCP before writing the
+  figure. Follow [setup](references/setup.md) to reuse or repair the server
+  through `future-mcp` and the shared FutureOS registry. Use
+  `future-software-install` to prepare a compatible Node.js, npm, and npx if
+  needed. Verify the handshake and `list_pages`, `get_page`, and `set_page`.
+  If setup or verification fails, stop the drawing work and report the
+  blockage and how to resolve it. Report the versions used when setup succeeds.
+- **Review.** Inspect the saved XML and evidence directly when available. Use
+  the relevant verification steps below. When the input is a screenshot,
+  assess the visible content and state the scope of the check. When asked
+  for scores or a version comparison, use [scoring rubric v1](references/scoring.md).
 
-## Dependencies
+## Plan the mechanism and its evidence
 
-- **Drawing requires** the FutureOS `future mcp` CLI and the official local draw.io MCP
-  (`@drawio/mcp`) with `list_pages`, `get_page`, and `set_page`. Use the
-  `future-mcp` skill for MCP discovery, registration, and tool calls.
-- **The standard local MCP launch** uses Node.js, npm, and npx. Reuse a
-  compatible runtime. Load `future-software-install`
-  when a compatible runtime must be set up or repaired.
-- **Literature checks** use `future-paper` when the supplied material leaves a
-  mechanism uncertain or a paper, figure, or citation needs to be retrieved.
-- **Optional library illustrations** come from the FutureOS asset mirror,
-  which serves Bioicons, SciDraw, and Sciicons. Use the Node runtime already
-  resolved for draw.io setup.
-- **Manual editing** uses draw.io Desktop or the draw.io web editor when the
-  researcher opens the delivered file.
+1. Establish the question, intended audience, and conditions the figure
+   represents. Start from the researcher's sketch, existing layout, data,
+   or source material. Select the relationships needed to answer the question.
+   When a mechanism is requested, include setup and procedural details where
+   they explain a relationship or delimit its scope.
+2. Trace the supported mechanism from the initiating event or input through the
+   necessary states or interactions to the outcome. A loop, spatial section,
+   or side-by-side comparison can express a relationship better than a sequence.
+   Decide which connections form the main explanation and which add context.
+   Use consistent direction, position, and visual meanings across comparable
+   panels.
+3. For each key connection, identify the actual source and destination and
+   what the link means, such as transfer, feedback, a transition, or an observed
+   association. Decide which claims require evidence before writing labels.
+   Check identities, directions, units, reference conditions and, where
+   relevant, balance or conservation. Omit quantitative detail that the
+   evidence and the figure's purpose do not justify.
+4. Use `future-paper` to close meaningful evidence gaps. Check the relevant
+   passage, figure, dataset, or derivation and whether it supports the claim
+   under the conditions shown. Check the publication status of key sources.
+   Distinguish observations, derived or modeled results, and proposed
+   mechanisms. Use a line style or nearby note to distinguish a tentative
+   relationship and explain the convention in the legend if needed. Ask a
+   focused question if the answer would change a key relationship. Continue
+   with the supported parts and record the unresolved point.
 
-## Prepare the drawing tools
+## Build the editable source
 
-Follow [the setup reference](references/setup.md) to verify the local draw.io
-MCP. Reuse a working server. If MCP is missing or broken, set it up or repair
-it automatically through the shared FutureOS registry. If a compatible Node.js
-and npm pair is missing, prepare a portable Node LTS runtime first. Verify the
-MCP handshake and the three local page tools before creating or editing a
-figure. If setup or verification fails, end the drawing task and report the
-specific blockage and how to resolve it. Report the versions used after a
-successful setup.
+Before placing objects, decide what the researcher should be able to move
+together, edit independently, or replace. Keep a stable ID for each significant
+object and connector. Use the [editable objects and connections
+reference](references/editable-objects.md) for group construction, anchors,
+labels, and a movement check.
 
-## Draft from evidence
+- Group each diagram unit with the parts and labels that should move with it.
+  Keep its text and component shapes individually editable within the group.
+  Attach a relationship label to its edge when it should follow that edge.
+- Give each key relationship between two editable objects a connector with
+  both endpoints bound to the actual objects or their ports. Plan those
+  endpoint IDs as part of the relationship. Refine the route with entry and
+  exit points or appropriate waypoints while keeping the bindings. Use fixed
+  geometry when its position represents a scale, a local part of a symbol, or
+  a reference tied to page coordinates.
+- Place the main mechanism first. Give necessary labels and connectors space.
+  Reuse visual conventions for corresponding states and pathways, and reserve
+  emphasis for the relationships the audience needs to follow.
+- Prefer suitable researcher-supplied artwork. For an object whose appearance
+  helps explain or identify it, follow the [icon lookup
+  workflow](references/icons.md). Search the index before downloading the
+  selected asset archive. Choose a consistent style and keep embedded SVGs
+  individually replaceable. Use native geometry for symbols or parts that
+  require precise editing inside draw.io. Apply the
+  [external material rules](references/external-material.md) to references
+  and reused artwork.
 
-1. Start with the researcher's supplied assets and sketches. Use a sketch as
-   the first reference for layout, grouping, sequence, and visual emphasis.
-   State the question the figure answers. Lay out the shortest supported path
-   from the trigger or input through intermediate changes to the outcome. Add
-   branches and experimental context where they explain that path. Use separate
-   panels for contrasting conditions when that makes the comparison clearer.
-   Align comparable objects across panels and reuse color and line meanings.
-2. Inspect the accompanying papers or notes. Use `future-paper` to resolve gaps
-   in the evidence. Find the relevant passage, figure, or dataset by its citation,
-   DOI, or another stable identifier. For each key relationship, name what the
-   connector carries or does, such as particle transport, a reaction, or a
-   feedback signal. Check the arrow's direction and exact destination. Where
-   applicable, check identities, equations, conserved quantities, and units.
-   Keep conditions that qualify a claim visible in its label or the caption.
-   Label abstract-only evidence and distinguish observed results, model-based
-   or indirect inferences, and proposed mechanisms.
-   Ask the researcher a focused question when their answer would change the model
-   or a key relationship. Continue with the supported parts. Mark unresolved
-   relationships as tentative or omit them from the confirmed path. For
-   tentative relationships shown in the diagram, use a distinct line style
-   or note beside the relationship and explain it in the legend if needed.
-3. Prefer suitable assets supplied by the researcher. For physical objects
-   where an illustration helps identify a structure or explain a step, use the
-   [icon lookup workflow](references/icons.md) before placing the artwork.
-   Retrieve the search index first and download an archive only after selecting
-   a suitable icon. Keep the illustration style consistent across the figure,
-   following any style direction the researcher gives. Use native shapes where
-   they give the exact geometry, labels, or symbols the researcher needs to
-   edit, such as circuit symbols and plot annotations. A native-only request
-   or a diagram of abstract relationships can proceed directly to native shapes.
-4. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
-   [official file format](https://www.drawio.com/docs/reference/file-format/).
-   Write each complete page through the local MCP's `set_page` tool. Give each
-   entity and connector a stable ID. Group parts that are likely to move
-   together, such as a device, region, or inset. Keep scientific labels as
-   independent text objects. Bind key connectors at both ends to the objects
-   they connect so they follow those objects during edits. Use fixed coordinates
-   for intentionally geometric elements such as axis ticks and plotted curves.
-   Keep an embedded SVG independently selectable for moving or replacement.
-   Use native shapes for parts the researcher needs to edit individually inside
-   draw.io.
-5. Save a companion Markdown evidence table keyed by page and object or connector
-   ID. Give each key relationship, and each significant claim in a node, equation,
-   or legend, a source and a locator such as a figure or section number.
-   Include a **Needs researcher review** section for remaining questions. Identify
-   the affected object or connector, what is unresolved, and how the figure
-   handles it.
-   Include a deduplicated **References cited** section for the papers actually cited.
-   Verify the author or issuing organization, title, year, and publication
-   venue. Include a stable link or identifier, such as a DOI or report number,
-   and connect each source to the claims it supports.
+Create the needed pages using the [draw.io file
+format](https://www.drawio.com/docs/reference/file-format/) and write each
+complete page through the local MCP's `set_page` tool.
 
-## External material
+## Revise a saved figure
 
-- **Researcher-supplied material.** Identify original work as
-  researcher-supplied in the evidence note. Apply the asset credit rules to
-  third-party material that the researcher supplied.
-- **Reference figures.** Credit the original source with a link, figure or
-  panel number, and the parts that informed the drawing. Save the source
-  figure in the workspace when the provider makes it available for download,
-  and link the local copy in the evidence note. Record the license when stated.
-  If download is unavailable, link to the figure or its location in the paper.
-- **Assets used in the figure.** Before embedding or adapting an external
-  icon, photograph, illustration, or figure panel, confirm the terms for that
-  specific asset from its source or documented permission. Check that they
-  cover the intended reuse and any modification. If the terms are unclear
-  or unsuitable, use a suitable licensed asset or create an original graphic
-  with native draw.io shapes.
-- **Credits and source files.** In the evidence note, record every reused
-  asset's title, author or rights holder, source URL, license or permission,
-  figure location, and changes. Include the required credit and give the
-  researcher copy-ready caption wording when the license calls for it. Keep
-  source copies for later editing when their terms allow. On revision, carry
-  forward existing credits and update entries for assets added, replaced,
-  modified, or removed.
+Use the latest file saved by the researcher as the source. Locate the actual
+page and objects by ID, label, or endpoints following [the revision
+reference](references/revision.md). Make a workspace review copy and apply
+the requested changes there. Preserve existing object IDs, bindings, page
+structure, and artwork outside the requested changes. Update affected claims
+and credits. Verify the changed portions and any relationships they touch.
 
-## Continue from a hand-edited file
+## Save the evidence note
 
-1. Treat the latest `.drawio` saved by the researcher as the current artwork.
-   Follow [the revision reference](references/revision.md) to find the intended
-   page and object through MCP. Confirm its label, type, or endpoints when
-   similar objects could be confused.
-2. Make a workspace review copy of the source, then change only the requested
-   objects or connectors. Update the evidence table for relationships whose
-   meaning or evidence changed, including the affected citations and review
-   questions.
-3. Present the editable review copy and identify the changed objects.
+Key the Markdown evidence table by page and saved object or connector ID.
+For each key relationship, include what its endpoints represent, the claim,
+and a source locator such as a figure, table, section, dataset, or checkable
+derivation. Link important claims in nodes, equations, and legends too.
+Record what was verified, such as a full passage, an abstract, a derivation,
+or a condition supplied by the researcher. Document how the figure handles
+each issue under **Needs researcher review**.
 
-## Verify and deliver
+Give a deduplicated **References cited** list with verified author or issuing
+organization, title, year, venue, and stable identifier or link. Record the
+source, use, and credit information for actual reference figures and assets
+using the [external material rules](references/external-material.md).
 
-Read the final saved page through the local draw.io MCP before delivery.
-Follow the main path in the saved XML. Confirm that arrowheads reach the
-intended structures and that labels, equations, legends, and evidence rows
-agree on each claim and its scope. Inspect endpoint bindings, page bounds,
-and overlaps detectable from object geometry and connector waypoints. Follow
-the [page bounds check](references/page-layout.md) on every changed page. Resolve
-grouped objects using the saved coordinate mode, then compare the full content
-extent with the intended page. Correct unintended outliers and read back the
-page again before delivery. Check that key labels fit their available space,
-using the intended figure width when known. Match the embedded assets to
-their credits. Summarize any questions the researcher still needs to resolve.
+## Verify the saved drawing
 
-Link to the editable file, the evidence note, and any saved reference figures
-or source assets.
-Add a short **How to edit** note specific to this drawing. Name the page to
-edit when there are several, explain how to update labels or move connected
-objects, and describe any groups the researcher can move together. Note any
-fixed lines that need manual adjustment when a related object moves, and how
-to replace any embedded illustration likely to be revised. For the
-opening instructions, follow [the file association reference](references/opening.md).
-Recommend double-click only when the user's desktop resolves this `.drawio`
-file to draw.io Desktop.
+Read back each changed page through the local MCP. Apply the five checks to
+the actual saved page and companion evidence.
+
+| Check | What to verify |
+| --- | --- |
+| Scientific accuracy | Check that the saved labels, structures, equations, directions, and legend express the supported conditions and claims. |
+| Mechanism expression | Follow the main explanation through the saved diagram. Check actual arrow destinations, the intermediate state needed to understand each transition, and the distinction between the main explanation and supporting relationships. |
+| Manual editability | Compare the saved `source` and `target` of each key connector to the planned objects or ports. Check group membership and which labels and connectors follow a representative author edit. Use the [movement check](references/editable-objects.md). |
+| Evidence and asset traceability | Resolve the evidence rows back to the saved IDs. Check the match between claim and locator and between each embedded asset and its credits. Update references, licenses, and review items affected by the final edit. |
+| Layout and visual consistency | Apply the [page bounds check](references/page-layout.md). Resolve nested coordinates, compare the content extent and intended page, and check label space and interference with important paths. |
+
+Correct unintended outliers, broken bindings, and mismatches introduced by
+the work. Read back affected pages again before delivery. In a scoped
+revision, flag a relevant existing problem outside the requested change
+when it affects the result.
+
+## Deliver the figure
+
+Link the editable file, the evidence note, and any saved references or
+assets used. Identify affected pages or objects in a revision. In a short
+**How to edit** note, explain what the researcher can move as a unit,
+which connectors follow, which lines need manual adjustment, and how to
+replace an illustration if relevant. Surface remaining questions that
+affect interpretation.
+
+Follow [file association checks](references/opening.md) for opening
+instructions. Recommend double-click only when this desktop associates
+`.drawio` with draw.io Desktop.

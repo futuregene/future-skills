@@ -3,7 +3,8 @@
 Apply the five dimensions below to the figure as delivered and to its intended
 audience, use, and scientific scope. Inspect the editable source, the evidence
 note, and any supplied inputs that define the assignment. Derive layout findings
-from the saved geometry and styles and report that inspection scope.
+from saved geometry and styles or from the visible content supplied by the
+researcher. Report the inspection scope.
 
 | Dimension | Maximum | What to inspect |
 | --- | ---: | --- |
@@ -48,9 +49,10 @@ curves, ticks, and coordinate markers.
 
 ## Report and compare
 
-- Give the five scores and their sum out of 100. Tie each deduction to a specific
-  object, connector, panel, or evidence entry and its observed effect. Identify
-  scientific issues that affect interpretation even when the total is high.
+- Report all five dimensions. Give the sum out of 100 when all five can be
+  assessed. Tie each deduction to a specific object, connector, panel, or
+  evidence entry and its observed effect. Identify scientific issues that
+  affect interpretation even when the total is high.
 - For a rerun, assess both saved versions using this rubric and the same
   inspection scope. Compare the same prompt, inputs, and intended use where
   possible. Note changes in inputs or settings that matter to the comparison.
