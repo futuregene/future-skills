@@ -84,7 +84,7 @@
     "builtin": true,
     "enabled": true,
     "name_zh": "科研机制图",
-    "description_zh": "按用户手稿和素材绘制或返修可编辑的 draw.io 科研机制图，梳理机制主线，支持 FutureOS 国内素材源，附可追溯证据、改图说明和素材署名",
+    "description_zh": "按用户手稿和素材绘制或返修可编辑的 draw.io 科研机制图，支持 FutureOS 国内素材源，附证据、改图说明和署名，可按五维标准评图和比较版本",
     "scope": "general"
   },
   "future-peer-review": {

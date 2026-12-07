@@ -1,5 +1,5 @@
 ---
-version: 0.6.0
+version: 0.7.0
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -27,6 +27,14 @@ SVG export, screenshots, preview links, and launching draw.io Desktop or a
 browser to inspect the diagram. Validate the layout from the saved diagram XML.
 Apply the [external material rules](#external-material) to every drawing and
 revision that uses reference figures or third-party assets.
+
+## Score or compare saved figures
+
+When the researcher asks for a score or a version comparison, use the fixed
+[mechanism diagram scoring rubric](references/scoring.md). For a read-only
+review, inspect the saved `.drawio` XML and the companion evidence files
+directly when available. Use the drawing setup for requests that create or
+modify the figure.
 
 ## Dependencies
 
