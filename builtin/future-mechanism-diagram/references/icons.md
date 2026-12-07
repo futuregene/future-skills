@@ -54,16 +54,59 @@ researcher asks to choose, show two or three relevant candidates with their
 source links and differences. Ask about meaningful distinctions if an
 unresolved choice would change the mechanism or the setup being depicted.
 
-## Embed
+## Embed and verify
 
-Give the icon a stable object ID and embed the local SVG in an image object
-whose aspect ratio follows the SVG viewBox. When constructing page XML,
-read and encode the file in the page-building routine. For an image cell,
-draw.io uses a style of the form
-`shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,<base64>;`.
-Use the Base64 payload after the comma in the XML style. Keep the payload
-out of tool output and keep labels, mechanism geometry, and connectors as
-separate draw.io objects. Save and read back the page with the existing MCP.
+Embed images used on the figure by default for a portable `.drawio`.
+Keep source assets separately when permitted so the researcher can replace
+them, and put evidence and asset URLs in the companion note. Prefer a
+standalone SVG for vector artwork. For large raster images, choose a
+resolution that preserves the details needed at the intended figure size.
+For a controlled workspace with large or frequently updated images, a linked
+image can be appropriate. Use a stable location the intended editor and
+recipients can reach, and document the dependency. A machine-local path
+depends on that machine and editor. [Adding images in draw.io](https://www.drawio.com/docs/manual/insert/add-images/)
+
+Give the image cell a stable ID and preserve the asset's aspect ratio.
+Keep labels, mechanism geometry, and connectors as separate draw.io objects.
+Use a self-contained SVG with its required definitions or an appropriate
+raster file. Read the selected file as bytes and Base64-encode it.
+
+Use draw.io's comma form inside an `mxCell` style.
+
+```text
+shape=image;imageAspect=1;aspect=fixed;image=data:image/svg+xml,<base64>;
+shape=image;imageAspect=1;aspect=fixed;image=data:image/png,<base64>;
+```
+
+A standard browser URI like `data:image/svg+xml;base64,<base64>` breaks the
+style. draw.io splits `style` on semicolons first, so the value of `image`
+ends at `data:image/svg+xml` and the payload falls into another token.
+XML-escaping the semicolon has the same result after XML parsing, and changing
+SVG to PNG leaves the tokenization error in place. draw.io restores the
+`;base64,` marker after parsing the style. Apply the comma form to the
+`image` style value only. A data URI inside the decoded SVG follows SVG
+and browser conventions. [draw.io cell style syntax](https://github.com/jgraph/drawio/wiki/Styles)
+
+Write the page with MCP `set_page` and read the saved page back with
+`get_page`. For each image intended to be embedded, split the saved
+`style` on semicolons, isolate the complete `image` token, and strictly
+decode the Base64 from that token. Confirm the declared format, compare the
+decoded content with the chosen asset or crop, and check that an SVG is
+standalone. A payload found somewhere in the raw XML can decode even when
+the saved `image` token is broken. Keep payloads out of tool output.
+
+When Python 3 is available, use the saved page checker with a repeatable
+`--embedded-image` for the expected object IDs.
+
+```sh
+python3 "<skill-dir>/scripts/check-page-layout.py" "<saved-page.xml>" --embedded-image "<image-id>"
+```
+
+The checker verifies the token and payload, the SVG root, and the PNG signature.
+It checks the saved data as XML. Apply the same checks with the tools available
+when Python is unavailable. If a token fails, fix it before trying a different
+image format, save with MCP, and check the readback again. Preserve the object's
+ID and any connector bindings when replacing an image.
 
 Apply the skill's [external material rules](external-material.md)
 to each used icon. Use its draw.io object ID to locate it in the evidence

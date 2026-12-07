@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Measure draw.io bounds from a saved page without rendering it."""
+"""Check saved draw.io page bounds and selected embedded images."""
 
 import argparse
+import base64
 from functools import lru_cache
 import math
 from pathlib import Path
@@ -33,7 +34,7 @@ def read_pages(path):
     raise ValueError("Expected an mxGraphModel or an uncompressed .drawio file")
 
 
-def measure(model):
+def cells_by_id(model):
     root = model.find("root")
     if root is None:
         raise ValueError("Missing mxGraphModel root")
@@ -46,6 +47,11 @@ def measure(model):
         if not cell_id or cell_id in cells:
             raise ValueError(f"Missing or duplicate cell ID: {cell_id}")
         cells[cell_id] = cell
+    return cells
+
+
+def measure(model):
+    cells = cells_by_id(model)
 
     @lru_cache(maxsize=None)
     def visible(cell_id):
@@ -147,14 +153,52 @@ def check_page(name, model):
     return not outside
 
 
+def check_embedded_images(model, image_ids):
+    cells = cells_by_id(model)
+    passed = True
+    for cell_id in dict.fromkeys(image_ids):
+        try:
+            cell = cells.get(cell_id)
+            if cell is None:
+                raise ValueError("cell is absent from the saved page")
+            # draw.io splits the style before restoring the data URI's marker.
+            tokens = cell.get("style", "").split(";")
+            style = dict(token.split("=", 1) for token in tokens if "=" in token)
+            media, comma, encoded = style.get("image", "").partition(",")
+            if not media.startswith("data:image/") or not comma or not encoded:
+                raise ValueError("expected a complete image=data:image/<type>,<base64> style value")
+            payload = base64.b64decode(encoded, validate=True)
+            if media == "data:image/svg+xml" and ET.fromstring(payload).tag not in (
+                "svg", "{http://www.w3.org/2000/svg}svg"
+            ):
+                raise ValueError("the decoded SVG has no svg root element")
+            if media == "data:image/png" and not payload.startswith(b"\x89PNG\r\n\x1a\n"):
+                raise ValueError("the decoded PNG has an invalid signature")
+        except (ValueError, ET.ParseError) as error:
+            print(f"  Invalid embedded image {cell_id}: {error}", file=sys.stderr)
+            passed = False
+        else:
+            print(f"  Embedded image {cell_id}: {media[5:]}, {len(payload)} bytes")
+    return passed
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("file", type=Path, help="saved mxGraphModel or uncompressed .drawio")
+    parser.add_argument(
+        "--embedded-image", metavar="ID", action="append", default=[],
+        help="check the embedded image in this cell on a single saved page (repeatable)",
+    )
     args = parser.parse_args()
     try:
-        reports = [check_page(name, model) for name, model in read_pages(args.file)]
+        pages = read_pages(args.file)
+        if args.embedded_image and len(pages) != 1:
+            raise ValueError("Use the selected page's MCP get_page XML to check image IDs")
+        reports = [check_page(name, model) for name, model in pages]
+        if args.embedded_image:
+            reports.append(check_embedded_images(pages[0][1], args.embedded_image))
     except (OSError, ET.ParseError, ValueError, KeyError, RecursionError) as error:
-        print(f"Layout check could not read the model: {error}", file=sys.stderr)
+        print(f"Page check could not read the model: {error}", file=sys.stderr)
         return 2
     return 0 if all(reports) else 1
 

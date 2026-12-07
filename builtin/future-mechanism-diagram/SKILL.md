@@ -1,5 +1,5 @@
 ---
-version: 0.8.0
+version: 0.8.1
 name: future-mechanism-diagram
 description: >
   Create, revise, or review editable draw.io figures that explain research
@@ -135,7 +135,7 @@ the actual saved page and companion evidence.
 | Scientific accuracy | Check that the saved labels, structures, equations, directions, and legend express the supported conditions and claims. |
 | Mechanism expression | Follow the main explanation through the saved diagram. Check actual arrow destinations, the intermediate state needed to understand each transition, and the distinction between the main explanation and supporting relationships. |
 | Manual editability | Compare the saved `source` and `target` of each key connector to the planned objects or ports. Check group membership and which labels and connectors follow a representative author edit. Use the [movement check](references/editable-objects.md). |
-| Evidence and asset traceability | Resolve the evidence rows back to the saved IDs. Check the match between claim and locator and between each embedded asset and its credits. Update references, licenses, and review items affected by the final edit. |
+| Evidence and asset traceability | Resolve the evidence rows back to the saved IDs. For newly embedded or replaced images, verify the saved `image` style and payload using the [image embedding check](references/icons.md). Match the verified assets to their credits. Update claims, references, licenses, and review items affected by the final edit. |
 | Layout and visual consistency | Apply the [page bounds check](references/page-layout.md). Resolve nested coordinates, compare the content extent and intended page, and check label space and interference with important paths. |
 
 Correct unintended outliers, broken bindings, and mismatches introduced by
