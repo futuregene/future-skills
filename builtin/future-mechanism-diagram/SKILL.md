@@ -1,5 +1,5 @@
 ---
-version: 0.5.0
+version: 0.6.0
 name: future-mechanism-diagram
 description: >
   Create, revise, and check editable draw.io mechanism diagrams for research across
@@ -59,32 +59,48 @@ successful setup.
 
 1. Start with the researcher's supplied assets and sketches. Use a sketch as
    the first reference for layout, grouping, sequence, and visual emphasis.
-   Inspect the accompanying papers or notes. Use `future-paper` to resolve gaps
+   State the question the figure answers. Lay out the shortest supported path
+   from the trigger or input through intermediate changes to the outcome. Add
+   branches and experimental context where they explain that path. Use separate
+   panels for contrasting conditions when that makes the comparison clearer.
+   Align comparable objects across panels and reuse color and line meanings.
+2. Inspect the accompanying papers or notes. Use `future-paper` to resolve gaps
    in the evidence. Find the relevant passage, figure, or dataset by its citation,
-   DOI, or another stable identifier. For each key relationship, use the field's
-   terminology to state what the connector means, such as transport, reaction,
-   feedback, or causal influence. Verify its direction and whether the evidence
-   applies to the system and conditions shown. Record any scale, assumptions,
-   or experimental, observational, or modeling context that affects the claim. Label
-   abstract-only evidence and distinguish observed results, model-based or
-   indirect inferences, and proposed mechanisms.
+   DOI, or another stable identifier. For each key relationship, name what the
+   connector carries or does, such as particle transport, a reaction, or a
+   feedback signal. Check the arrow's direction and exact destination. Where
+   applicable, check identities, equations, conserved quantities, and units.
+   Keep conditions that qualify a claim visible in its label or the caption.
+   Label abstract-only evidence and distinguish observed results, model-based
+   or indirect inferences, and proposed mechanisms.
    Ask the researcher a focused question when their answer would change the model
    or a key relationship. Continue with the supported parts. Mark unresolved
-   relationships as tentative or omit them from the confirmed path.
-2. Prefer suitable assets supplied by the researcher. For remaining physical
-   objects in new or redrawn figures, use the [icon lookup workflow](references/icons.md)
-   before laying out the page. Retrieve the search index first and download an
-   archive only after selecting a suitable icon. Keep the illustration style
-   consistent across the figure, following any style direction the researcher
-   gives. A native-only request or a diagram of abstract relationships can
-   proceed directly to native shapes.
-3. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
+   relationships as tentative or omit them from the confirmed path. For
+   tentative relationships shown in the diagram, use a distinct line style
+   or note beside the relationship and explain it in the legend if needed.
+3. Prefer suitable assets supplied by the researcher. For physical objects
+   where an illustration helps identify a structure or explain a step, use the
+   [icon lookup workflow](references/icons.md) before placing the artwork.
+   Retrieve the search index first and download an archive only after selecting
+   a suitable icon. Keep the illustration style consistent across the figure,
+   following any style direction the researcher gives. Use native shapes where
+   they give the exact geometry, labels, or symbols the researcher needs to
+   edit, such as circuit symbols and plot annotations. A native-only request
+   or a diagram of abstract relationships can proceed directly to native shapes.
+4. Prepare a workspace `.drawio` draft with empty pages and stable IDs using the
    [official file format](https://www.drawio.com/docs/reference/file-format/).
    Write each complete page through the local MCP's `set_page` tool. Give each
-   entity and connector a stable ID. Use native shapes, text, and connectors
-   with source and target IDs so the researcher can keep editing them.
-4. Save a companion Markdown evidence table keyed by page and connector ID. Give
-   each key relationship a source and a locator such as a figure or section number.
+   entity and connector a stable ID. Group parts that are likely to move
+   together, such as a device, region, or inset. Keep scientific labels as
+   independent text objects. Bind key connectors at both ends to the objects
+   they connect so they follow those objects during edits. Use fixed coordinates
+   for intentionally geometric elements such as axis ticks and plotted curves.
+   Keep an embedded SVG independently selectable for moving or replacement.
+   Use native shapes for parts the researcher needs to edit individually inside
+   draw.io.
+5. Save a companion Markdown evidence table keyed by page and object or connector
+   ID. Give each key relationship, and each significant claim in a node, equation,
+   or legend, a source and a locator such as a figure or section number.
    Include a **Needs researcher review** section for remaining questions. Identify
    the affected object or connector, what is unresolved, and how the figure
    handles it.
@@ -131,17 +147,23 @@ successful setup.
 
 ## Verify and deliver
 
-Verify that evidence rows describe what the final connectors actually link.
 Read the final saved page through the local draw.io MCP before delivery.
-Inspect its XML for valid endpoints, page bounds, and overlaps detectable from
-object geometry and connector waypoints. Summarize any questions the
-researcher still needs to resolve.
+Follow the main path in the saved XML. Confirm that arrowheads reach the
+intended structures and that labels, equations, legends, and evidence rows
+agree on each claim and its scope. Inspect endpoint bindings, page bounds,
+and overlaps detectable from object geometry and connector waypoints. Resolve
+group coordinates to page coordinates when checking a grouped object. Check
+that key labels fit their available space, using the intended figure width
+when known. Match the embedded assets to their credits. Summarize any
+questions the researcher still needs to resolve.
 
 Link to the editable file, the evidence note, and any saved reference figures
-or source assets. Check the credits against the assets in the final file.
+or source assets.
 Add a short **How to edit** note specific to this drawing. Name the page to
 edit when there are several, explain how to update labels or move connected
-objects, and describe any groups the researcher can move together. For the
+objects, and describe any groups the researcher can move together. Note any
+fixed lines that need manual adjustment when a related object moves, and how
+to replace any embedded illustration likely to be revised. For the
 opening instructions, follow [the file association reference](references/opening.md).
 Recommend double-click only when the user's desktop resolves this `.drawio`
 file to draw.io Desktop.
