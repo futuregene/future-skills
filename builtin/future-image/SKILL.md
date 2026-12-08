@@ -25,7 +25,12 @@ future tools call read_image --input /path/to/photo.png --question "Transcribe t
 ```
 
 - `image_gen`: prompt, size, quality, n, output_format and output path.
-- `image_edit`: source `--input`, optional `--mask`, prompt and output parameters.
+- `image_edit`: source `--input`, optional `--mask`, prompt, size, quality and output path.
+  Edits run on GPT Image 2.5 (the `sunburst` editing variant). Two constraints from the
+  backend: the mask must have exactly the same pixel dimensions as the source, otherwise the
+  call fails with "mask size does not match image size" (resize it, do not retry); and both
+  dimensions must be divisible by 16 — 1024x1024, 1536x1024 and 1024x1536 are known-good.
+  Output is PNG unless a jpeg `output_format` argument is passed.
 - `read_image`: `--input`, `--question`, optional `--mime_type` and `--max_tokens`.
 
 Always use `--input`/`--mask` for files; the CLI encodes them. Avoid putting file bytes

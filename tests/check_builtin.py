@@ -37,6 +37,21 @@ def check_fences(text):
         raise ValueError(f"Unclosed code fence from line {opened[2]}")
 
 
+def check_image_edit_documented(text):
+    """future-image must state the image_edit backend constraints, not just the flags.
+
+    The two facts the backend enforces (mask pixel dimensions must equal the source,
+    and both dimensions must be divisible by 16) live only in this prose: the tool
+    accepts any arguments, so a missing sentence still passes every other check and
+    users retry a call that can never succeed.
+    """
+    if "name: future-image" not in text[:400]:
+        return
+    for needle in ("mask size does not match image size", "divisible by 16"):
+        if needle not in text:
+            raise ValueError(f"image_edit constraints missing: {needle!r}")
+
+
 def validate_entry(name, text):
     match = re.match(r"\A---\r?\n(.*?)\r?\n---(?:\r?\n|\Z)", text, re.S)
     if not match:
@@ -56,6 +71,7 @@ def validate_entry(name, text):
     if len(flags) > 1 or any(type(header[key]) is not bool for key in flags):
         raise ValueError("Use one invocation-policy alias with a boolean value")
     check_fences(text[match.end():])
+    check_image_edit_documented(text)
     return header
 
 
