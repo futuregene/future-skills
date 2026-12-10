@@ -87,6 +87,16 @@
     "description_zh": "为各学科绘制、返修和评审可编辑的 draw.io 科研机制图，支持 FutureOS 国内素材源，核对连线、证据与版式，附改图说明和素材署名",
     "scope": "general"
   },
+  "future-rare-disease": {
+    "category": "life-science",
+    "category_zh": "生命科学与医药",
+    "builtin": true,
+    "enabled": true,
+    "name_zh": "罕见病辅助诊断",
+    "description_zh": "按表型提取、表型→疾病分析、疾病/基因/变异证据、相似病例与文献证据的顺序完成罕见病辅助诊断，输出可追溯的证据链",
+    "scope": "general",
+    "feature": "skill.future-rare-disease"
+  },
   "future-peer-review": {
     "category": "research",
     "category_zh": "科研与建模",
