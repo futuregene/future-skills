@@ -1,5 +1,5 @@
 ---
-version: 1.2.0
+version: 1.3.0
 name: future-image
 description: >
   Generate images from text, edit supplied images, and analyze images or screenshots
@@ -32,6 +32,12 @@ future tools call read_image --input /path/to/photo.png --question "Transcribe t
   dimensions must be divisible by 16 — 1024x1024, 1536x1024 and 1024x1536 are known-good.
   Output is PNG unless a jpeg `output_format` argument is passed.
 - `read_image`: `--input`, `--question`, optional `--mime_type` and `--max_tokens`.
+
+If the `view_image` tool is available in your tool list, use it instead of
+`read_image` for images and screenshots: it attaches the image directly to the
+active vision model with full conversation context and no extra remote call.
+Use `read_image` only as the fallback when `view_image` is not offered (for
+example on a text-only model).
 
 Always use `--input`/`--mask` for files; the CLI encodes them. Avoid putting file bytes
 or huge prompts in argv. For long prompts use `--stdin` with JSON; on the detected
